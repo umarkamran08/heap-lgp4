@@ -33,7 +33,6 @@
    "/react-native/langgraph-python/multimodal-attachments",
    "/react-native/langgraph-python/quickstart"
   ],
-  "/react-native/langgraph-python/multimodal-attachments": [],
   "/react-native/langgraph-python/custom-look-and-feel/markdown": [
    "/react-native/langgraph-python/generative-ui/tool-rendering",
    "/react-native/langgraph-python/quickstart"
@@ -46,20 +45,7 @@
    "/react-native/langgraph-python/programmatic-control",
    "/react-native/langgraph-python/quickstart"
   ],
-  "/react-native/langgraph-python/generative-ui/tool-based": [
-   "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
-   "/react-native/langgraph-python/generative-ui/tool-rendering",
-   "/react-native/langgraph-python/human-in-the-loop"
-  ],
-  "/react-native/langgraph-python/generative-ui/tool-rendering": [
-   "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
-   "/react-native/langgraph-python/frontend-tools"
-  ],
-  "/react-native/langgraph-python/generative-ui/state-rendering": [
-   "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
-   "/react-native/langgraph-python/shared-state",
-   "/react-native/langgraph-python/shared-state/streaming"
-  ],
+  "/react-native/langgraph-python/multimodal-attachments": [],
   "/react-native/langgraph-python/shared-state": [
    "/react-native/langgraph-python/programmatic-control",
    "/react-native/langgraph-python/shared-state/agent-readonly",
@@ -75,6 +61,20 @@
    "/react-native/langgraph-python/shared-state"
   ],
   "/react-native/langgraph-python/shared-state/agent-readonly": [
+   "/react-native/langgraph-python/shared-state",
+   "/react-native/langgraph-python/shared-state/streaming"
+  ],
+  "/react-native/langgraph-python/generative-ui/tool-based": [
+   "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
+   "/react-native/langgraph-python/generative-ui/tool-rendering",
+   "/react-native/langgraph-python/human-in-the-loop"
+  ],
+  "/react-native/langgraph-python/generative-ui/tool-rendering": [
+   "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
+   "/react-native/langgraph-python/frontend-tools"
+  ],
+  "/react-native/langgraph-python/generative-ui/state-rendering": [
+   "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
    "/react-native/langgraph-python/shared-state",
    "/react-native/langgraph-python/shared-state/streaming"
   ],
@@ -134,8 +134,8 @@
   "/react-native/langgraph-python/vs-code-extension": [
    "/react-native/langgraph-python/troubleshooting/event-inspector"
   ],
+  "/react-native/langgraph-python/build-with-agents": [],
   "/react-native/langgraph-python/community-frameworks": [],
-  "/react-native/langgraph-python/telemetry": [],
-  "/react-native/langgraph-python/build-with-agents": []
+  "/react-native/langgraph-python/telemetry": []
  }
 }

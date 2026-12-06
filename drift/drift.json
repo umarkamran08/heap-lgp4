@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-02T11:45:13.359Z",
+  "checkedAt": "2026-12-06T19:38:57.411Z",
   "root": "react-native/langgraph-python",
-  "state": "clean",
+  "state": "drift",
   "unknown": [],
   "pages": [
     {
@@ -100,7 +100,13 @@
       "url": "https://docs.copilotkit.ai/react-native/langgraph-python/human-in-the-loop/governed-actions",
       "tracked": true,
       "active": true,
-      "state": "same"
+      "state": "changed",
+      "kinds": [
+        "prose"
+      ],
+      "severity": "LOW",
+      "added": 1,
+      "removed": 1
     },
     {
       "docPath": "human-in-the-loop/headless",
@@ -176,7 +182,13 @@
       "url": "https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/agent-readonly",
       "tracked": true,
       "active": true,
-      "state": "same"
+      "state": "changed",
+      "kinds": [
+        "prose"
+      ],
+      "severity": "LOW",
+      "added": 1,
+      "removed": 1
     },
     {
       "docPath": "shared-state/rendering-in-app",
@@ -190,7 +202,13 @@
       "url": "https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/streaming",
       "tracked": true,
       "active": true,
-      "state": "same"
+      "state": "changed",
+      "kinds": [
+        "prose"
+      ],
+      "severity": "LOW",
+      "added": 2,
+      "removed": 2
     },
     {
       "docPath": "subgraphs",
@@ -204,7 +222,13 @@
       "url": "https://docs.copilotkit.ai/react-native/langgraph-python/threads-import",
       "tracked": true,
       "active": false,
-      "state": "same"
+      "state": "changed",
+      "kinds": [
+        "prose"
+      ],
+      "severity": "LOW",
+      "added": 6,
+      "removed": 6
     },
     {
       "docPath": "vs-code-extension",
@@ -218,16 +242,40 @@
       "url": "https://docs.copilotkit.ai/react-native/langgraph-python/webmcp",
       "tracked": true,
       "active": true,
-      "state": "same"
+      "state": "changed",
+      "kinds": [
+        "code",
+        "structure"
+      ],
+      "severity": "HIGH",
+      "added": 104,
+      "removed": 27
     }
   ],
   "sidebar": {
     "added": [],
     "removed": [],
-    "renamed": []
+    "renamed": [
+      {
+        "url": "/react-native/langgraph-python/multi-agent/subagents",
+        "from": "Agent capabilities > LangGraph (Python) > Sub-agents",
+        "to": "Agent capabilities > LangChain (Python) > Sub-agents"
+      }
+    ]
   },
   "reach": [],
   "newPages": [],
   "deadLinks": [],
-  "held": []
+  "held": [
+    {
+      "docPath": "webmcp",
+      "ids": [],
+      "reasons": [
+        "HIGH code, structure (+104 / -27)"
+      ],
+      "labels": [
+        "WebMCP"
+      ]
+    }
+  ]
 }

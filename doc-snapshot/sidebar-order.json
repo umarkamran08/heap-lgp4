@@ -1,6 +1,6 @@
 {
  "root": "react-native/langgraph-python",
- "savedAt": "2026-11-30",
+ "savedAt": "2026-12-06",
  "pages": [
   {
    "url": "/react-native/langgraph-python",
@@ -165,7 +165,7 @@
    "name": "Add to Existing Threads",
    "group": [
     "Agent capabilities",
-    "LangGraph (Python)",
+    "LangChain (Python)",
     "AG-UI Streams"
    ]
   },
@@ -174,7 +174,7 @@
    "name": "Readables",
    "group": [
     "Agent capabilities",
-    "LangGraph (Python)"
+    "LangChain (Python)"
    ]
   },
   {
@@ -182,7 +182,7 @@
    "name": "Configurable",
    "group": [
     "Agent capabilities",
-    "LangGraph (Python)"
+    "LangChain (Python)"
    ]
   },
   {
@@ -190,7 +190,7 @@
    "name": "Subgraphs",
    "group": [
     "Agent capabilities",
-    "LangGraph (Python)"
+    "LangChain (Python)"
    ]
   },
   {
@@ -198,7 +198,7 @@
    "name": "Guardrails & DLP",
    "group": [
     "Agent capabilities",
-    "LangGraph (Python)"
+    "LangChain (Python)"
    ]
   },
   {
@@ -206,15 +206,15 @@
    "name": "AWS AgentCore",
    "group": [
     "Agent capabilities",
-    "LangGraph (Python)"
+    "LangChain (Python)"
    ]
   },
   {
    "url": "/react-native/langgraph-python/deploy-langsmith",
-   "name": "LangSmith Platform",
+   "name": "LangSmith Deployment",
    "group": [
     "Agent capabilities",
-    "LangGraph (Python)"
+    "LangChain (Python)"
    ]
   },
   {
@@ -483,7 +483,7 @@
   },
   {
    "url": "/react-native/langgraph-python/deploy/langsmith",
-   "name": "LangSmith Platform",
+   "name": "LangSmith Deployment",
    "group": [
     "Backend",
     "Deployment"

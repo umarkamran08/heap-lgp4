@@ -1,6 +1,6 @@
 {
  "root": "react-native/langgraph-python",
- "savedAt": "2026-11-30",
+ "savedAt": "2026-12-06",
  "pages": [
   {
    "url": "/react-native/langgraph-python",
@@ -35,7 +35,7 @@
   {
    "url": "/react-native/langgraph-python/multi-agent/subagents",
    "name": "Sub-agents",
-   "group": "Agent capabilities > LangGraph (Python)"
+   "group": "Agent capabilities > LangChain (Python)"
   },
   {
    "url": "/react-native/langgraph-python/telemetry",
@@ -68,21 +68,6 @@
    "group": "Basics > Custom Look and Feel"
   },
   {
-   "url": "/react-native/langgraph-python/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/react-native/langgraph-python/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/react-native/langgraph-python/generative-ui/state-rendering",
-   "name": "State Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
    "url": "/react-native/langgraph-python/shared-state",
    "name": "Shared State",
    "group": "Interactivity > Shared state"
@@ -101,6 +86,21 @@
    "url": "/react-native/langgraph-python/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/react-native/langgraph-python/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/react-native/langgraph-python/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/react-native/langgraph-python/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
   },
   {
    "url": "/react-native/langgraph-python/human-in-the-loop",
@@ -154,18 +154,8 @@
   },
   {
    "url": "/react-native/langgraph-python/deploy-langsmith",
-   "name": "LangSmith Platform",
+   "name": "LangSmith Deployment",
    "group": "Agent capabilities > AG-UI Streams"
-  },
-  {
-   "url": "/react-native/langgraph-python/inspector",
-   "name": "Inspector",
-   "group": "Backend > Debugging"
-  },
-  {
-   "url": "/react-native/langgraph-python/vs-code-extension",
-   "name": "VS Code Extension",
-   "group": "Backend > Debugging"
   },
   {
    "url": "/react-native/langgraph-python/backend/copilot-runtime",
@@ -211,6 +201,16 @@
    "url": "/react-native/langgraph-python/runtime-server-adapter",
    "name": "Deploy to any runtime",
    "group": "Backend > Runtime"
+  },
+  {
+   "url": "/react-native/langgraph-python/inspector",
+   "name": "Inspector",
+   "group": "Backend > Debugging"
+  },
+  {
+   "url": "/react-native/langgraph-python/vs-code-extension",
+   "name": "VS Code Extension",
+   "group": "Backend > Debugging"
   }
  ]
 }

@@ -92,7 +92,7 @@
    ]
   },
   {
-   "label": "LangGraph (Python)",
+   "label": "LangChain (Python)",
    "cells": [
     "Sub-Section"
    ]
@@ -716,7 +716,7 @@
    "id": "threads-import",
    "label": "Add to Existing Threads",
    "kind": "guide",
-   "group": "LangGraph (Python)",
+   "group": "LangChain (Python)",
    "child": true,
    "docPath": "threads-import",
    "reachable": "sidebar",
@@ -822,7 +822,7 @@
    "id": "configurable",
    "label": "Configurable",
    "kind": "guide",
-   "group": "LangGraph (Python)",
+   "group": "LangChain (Python)",
    "child": true,
    "docPath": "configurable",
    "reachable": "sidebar",
@@ -864,7 +864,7 @@
    "id": "subgraphs",
    "label": "Subgraphs",
    "kind": "guide",
-   "group": "LangGraph (Python)",
+   "group": "LangChain (Python)",
    "child": true,
    "docPath": "subgraphs",
    "reachable": "sidebar",
@@ -906,7 +906,7 @@
    "id": "guardrails",
    "label": "Guardrails & DLP",
    "kind": "guide",
-   "group": "LangGraph (Python)",
+   "group": "LangChain (Python)",
    "child": true,
    "docPath": "guardrails",
    "reachable": "sidebar",
@@ -1086,7 +1086,7 @@
    "id": "agent-config",
    "label": "Agent Config",
    "kind": "guide",
-   "group": "LangGraph (Python)",
+   "group": "LangChain (Python)",
    "child": true,
    "docPath": "agent-config",
    "reachable": "in-content",
