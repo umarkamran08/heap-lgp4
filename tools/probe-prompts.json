@@ -79,7 +79,6 @@
     "prompt": "Is the Build a prototype task done? Answer yes or no",
     "tap": "↑",
     "input": "last",
-    "hideKeyboardBeforeSend": true,
     "expect": "yes",
     "before": [
       {
