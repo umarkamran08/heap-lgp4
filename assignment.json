@@ -1128,7 +1128,8 @@
      "the code tab only has the web nextjs app, page.tsx with select elements and config-card.tsx",
      "none of that runs in react native, so a reader has to write the whole config ui themselves"
     ]
-   }
+   },
+   "excluded": "owner 2026-12-08: not filmed or reported (removed from the team doc)"
   }
  ]
 }
