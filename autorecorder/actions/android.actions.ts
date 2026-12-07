@@ -21,7 +21,7 @@ import { loadFindings } from '../core/findings';
 import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
 import { humanizeNote } from '../core/overlays/note-style';
 import {
-  appAlive, byLabel, center, dump, inputText, isRedbox, logcat, openDeepLink, screencap, sh, tapXY, texts, withDeviceLock,
+  appAlive, byLabel, center, dump, inputText, isRedbox, isStruckThrough, logcat, openDeepLink, screencap, sh, tapXY, texts, withDeviceLock,
   type UiNode,
 } from './adb';
 
@@ -41,10 +41,14 @@ type ThenStep = {
   /** device px (or fractions <= 1 of the screen): x1,y1,x2,y2 */ swipe?: [number, number, number, number];
   /** press Back only while the soft keyboard is up */ hideKeyboard?: boolean;
   /** swipe a bottom sheet up (up to N times) until a text field shows */ revealInput?: number;
+  /** tap a list item whose tap toggles a strike-through (a done task), then check the screen shows it struck
+   *  through; retried twice, then the take fails as harness trouble (the page's tap never registered) */ tapStrike?: string;
+  /** drag a bottom sheet up by the node with this text (its header), so the sheet's content is on screen */ dragUp?: string;
 };
 export type PromptCfg = {
   prompt?: string; tap?: string; settle?: number; timeout?: number; noInput?: boolean; then?: ThenStep[];
   /** steps before typing (e.g. open a modal) */ before?: ThenStep[];
+  /** steps right after the Send tap, before the reply wait (e.g. bring a sheet back up) */ afterSend?: ThenStep[];
   /** which text field is the chat composer */ input?: 'first' | 'last';
   /** hide the soft keyboard before tapping Send (a composer under the keyboard) */ hideKeyboardBeforeSend?: boolean;
   /** a text that must be on screen at the end (the page's visible result) */ expect?: string;
@@ -262,6 +266,38 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext): P
       sh(`input swipe ${a} ${b} ${c} ${d} 600`); log('swipe', `reveal input ${i + 1}`); await sleep(2500);
     }
   }
+  if (step.tapStrike) {
+    // HARNESS (recorder): run 47785295035 (2026-12-07, rendering-in-app): the tap on "Build a prototype" never
+    // toggled the task, so the take asked the agent about a board nobody changed. Check the strike-through on
+    // screen after each tap; the state is read before every retry so a late toggle is never undone.
+    let ok = false;
+    for (let k = 0; k < 3 && !ok; k++) {
+      const n = await waitForText(step.tapStrike, step.timeout ?? 10);
+      if (!n) break;
+      if (k > 0 && isStruckThrough(n.bounds)) { ok = true; break; }
+      const d = deviceSize(dump().nodes);
+      await tapNode(page, n, step.tapStrike, d.w, d.h);
+      await sleep(2500);
+      const after = findText(dump().nodes, step.tapStrike);
+      ok = !!after && isStruckThrough(after.bounds) === true;
+      log('strike-through check', `${step.tapStrike}: ${ok ? 'struck through' : 'not struck through'} (try ${k + 1})`);
+    }
+    if (!ok) ctx.fail(`Harness: the tap on "${step.tapStrike}" never showed it struck through (the page's toggle didn't register); retake`);
+  }
+  if (step.dragUp) {
+    // HARNESS (recorder): run 47781123475 (2026-12-07, rendering-in-app): after the Back key and Send, the chat
+    // modal dropped to a short panel and the reply area was off screen. Drag the sheet up by its header.
+    const n = findText(dump().nodes, step.dragUp);
+    if (n) {
+      const d = deviceSize(dump().nodes);
+      const [x, y] = center(n);
+      if (y > d.h * 0.3) {
+        sh(`input swipe ${x} ${y} ${x} ${Math.round(d.h * 0.12)} 700`);
+        log('swipe', `drag the sheet up by "${step.dragUp}" (${y} -> ${Math.round(d.h * 0.12)})`);
+        await sleep(1500);
+      } else log('sheet already up', `"${step.dragUp}" at y ${y}`);
+    } else log('no sheet header to drag', step.dragUp);
+  }
   if (step.wait) await sleep(step.wait * 1000);
 }
 
@@ -413,6 +449,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
         sent = true;
         if (page) { await voiceGate('sent'); mark('sent'); sentMarkAt = Date.now(); }
         await sleep(2000);
+        for (const step of cfg.afterSend ?? []) await runStep(page, step, ctx);
         shot('post-send', dump().nodes);
         // The prompt still in the composer: the tap missed (a composer at the bottom edge): tap its upper part.
         for (let k = 0; k < 3; k++) {

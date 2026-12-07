@@ -79,6 +79,7 @@
     "prompt": "Is the Build a prototype task done? Answer yes or no",
     "tap": "↑",
     "input": "last",
+    "hideKeyboardBeforeSend": true,
     "expect": "yes",
     "before": [
       {
@@ -89,10 +90,10 @@
         "wait": 3
       },
       {
-        "tap": "Build a prototype"
+        "tapStrike": "Build a prototype"
       },
       {
-        "wait": 3
+        "wait": 2
       },
       {
         "tap": "Ask the assistant"
@@ -109,6 +110,14 @@
       },
       {
         "wait": 2
+      }
+    ],
+    "afterSend": [
+      {
+        "wait": 1
+      },
+      {
+        "dragUp": "Chat"
       }
     ]
   },

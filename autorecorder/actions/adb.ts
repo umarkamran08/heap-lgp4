@@ -75,6 +75,44 @@ export const logcat = () =>
   adb('logcat', '-d', '-v', 'time', 'ReactNativeJS:V', 'ReactNative:V', 'AndroidRuntime:E', '*:S').toString();
 export const screencap = (): Buffer => adb('exec-out', 'screencap', '-p');
 
+/**
+ * HARNESS (recorder): raw screencap (no PNG) for pixel checks: RGBA rows after a 12- or 16-byte header
+ * (width, height, format[, colorspace]). The header size is whatever is left over after w*h*4.
+ */
+export function screencapRaw(): { w: number; h: number; px: Buffer } | null {
+  try {
+    const b = adb('exec-out', 'screencap');
+    const w = b.readUInt32LE(0), h = b.readUInt32LE(4);
+    const head = b.length - w * h * 4;
+    if (w <= 0 || h <= 0 || head < 12 || head > 64) return null;
+    return { w, h, px: b.subarray(head) };
+  } catch { return null; }
+}
+
+/**
+ * HARNESS (recorder): is the text inside `bounds` struck through? uiautomator has no text style, so this reads
+ * the screen: inside the box, the text's ink spans columns [left, right]; a strike-through is a row where dark
+ * pixels cover nearly all of that span (letters and the gaps between words never do).
+ */
+export function isStruckThrough(bounds: [number, number, number, number]): boolean | null {
+  const s = screencapRaw();
+  if (!s) return null;
+  const [x1, y1, x2, y2] = [Math.max(0, bounds[0]), Math.max(0, bounds[1]), Math.min(s.w, bounds[2]), Math.min(s.h, bounds[3])];
+  const dark = (x: number, y: number) => {
+    const i = (y * s.w + x) * 4;
+    return 0.299 * s.px[i] + 0.587 * s.px[i + 1] + 0.114 * s.px[i + 2] < 120;
+  };
+  let left = x2, right = x1;
+  for (let y = y1; y < y2; y++) for (let x = x1; x < x2; x++) if (dark(x, y)) { if (x < left) left = x; if (x > right) right = x; }
+  if (right - left < 10) return null; // no text found
+  for (let y = y1; y < y2; y++) {
+    let n = 0;
+    for (let x = left; x <= right; x++) if (dark(x, y)) n++;
+    if (n / (right - left + 1) > 0.9) return true;
+  }
+  return false;
+}
+
 /** React Native red box / LogBox texts that mean the page crashed. */
 export const isRedbox = (t: string) =>
   /^(Render Error|Uncaught Error|Console Error)$/.test(t) || /is not a function|undefined is not|Cannot read propert/.test(t);
