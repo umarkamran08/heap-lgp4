@@ -1,0 +1,9 @@
+{
+ "text": "Now I'm asking the assistant if that task is done, it should say yes.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 4.412,
+ "file": "b464f2299c66d950c836bc3b5f573314.mp3",
+ "clip": "LGP-rn-11-RenderingInApp",
+ "at": "action#2"
+}

@@ -1,0 +1,9 @@
+{
+ "text": "I'm asking for a short report on electric cars, so the status and the counter should change while the agent works.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 7.895,
+ "file": "490357bd1a07fba2549201304db4b853.mp3",
+ "clip": "LGP-rn-09-StateRendering",
+ "at": "action#2"
+}

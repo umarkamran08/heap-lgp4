@@ -1,0 +1,9 @@
+{
+ "text": "So the chat does reply, but the runtime is running the built-in agent, there's no LangGraph agent behind it at all.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 7.198,
+ "file": "b51fdc5e94a5addba2f8e5e7bb2f574b.mp3",
+ "clip": "LGP-rn-01-Quickstart",
+ "at": "result"
+}

@@ -3,27 +3,43 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So, this one's the render agent state in your app page, LangGraph Python on React Native, there's a minor thing here."
+   "text": "So, this one's the render agent state in your app page, LangGraph Python on React Native, and umm, it's a known issue, I'll show it."
   },
   {
    "at": "ide",
-   "text": "My project, with the doc's snippets as they are."
+   "text": "My project, the task board and the app file, with the doc's snippets as they are."
+  },
+  {
+   "at": "+",
+   "text": "The board reads the agent's state, and umm, ticking a task writes it back with set state."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it installed today."
   },
   {
    "at": "demo",
    "text": "Alright, let's see it running."
   },
   {
-   "at": "click",
-   "text": "First I'm ticking off the prototype task right on the board."
+   "at": "action",
+   "text": "So the app's open with the task board from the doc, uh, I'm waiting for the tasks to load, and then I'll tick off the build a prototype task right on the board."
+  },
+  {
+   "at": "+",
+   "text": "So that's my change on the screen, and umm, the page says the agent reads it on its next turn."
   },
   {
    "at": "action#2",
-   "text": "Now I'm asking the assistant if that task is done."
+   "text": "Now I'm asking the assistant if that task is done, it should say yes."
   },
   {
    "at": "sent",
    "text": "Ok, it's on it."
+  },
+  {
+   "at": "waiting",
+   "text": "Hmm, taking a sec."
   },
   {
    "at": "result",
@@ -31,7 +47,7 @@
   },
   {
    "at": "+",
-   "text": "Minor, but worth fixing."
+   "text": "Minor, but worth a look, thanks."
   }
  ],
  "page": "rendering-in-app"

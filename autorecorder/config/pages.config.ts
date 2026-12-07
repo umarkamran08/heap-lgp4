@@ -15,6 +15,7 @@ export const SKIP_RECORDING: Record<string, string> = {};
 export const PAGES = definePages([
   {
     id: 'quickstart', name: "Quickstart", videoName: 'Quickstart',
+    findingFlow: 'v2', // owner rollout 2026-12-07, AUTORECORDER §2c
     docPath: '', route: '?page=quickstart',
     ideFile: 'MyCopilotApp/package.json', startLine: 1, endLine: 68,
     extraTabs: [
@@ -92,6 +93,7 @@ export const PAGES = definePages([
   },
   {
     id: 'state-rendering', name: "State Rendering", videoName: 'StateRendering',
+    findingFlow: 'v2', // owner rollout 2026-12-07, AUTORECORDER §2c
     docPath: 'generative-ui/state-rendering', route: '?page=state-rendering',
     ideFile: 'MyCopilotApp/pages/state-rendering/src/ResearchProgress.tsx', startLine: 1, endLine: 29,
     extraTabs: [
@@ -102,6 +104,7 @@ export const PAGES = definePages([
   },
   {
     id: 'shared-state', name: "Shared State", videoName: 'SharedState',
+    findingFlow: 'v2', // owner rollout 2026-12-07, AUTORECORDER §2c
     docPath: 'shared-state', route: '?page=shared-state',
     ideFile: 'MyCopilotApp/pages/shared-state/src/NotesCard.tsx', startLine: 1, endLine: 34,
     extraTabs: [
@@ -111,6 +114,7 @@ export const PAGES = definePages([
   },
   {
     id: 'rendering-in-app', name: "Render agent state in your app", videoName: 'RenderingInApp',
+    findingFlow: 'v2', // owner rollout 2026-12-07, AUTORECORDER §2c
     docPath: 'shared-state/rendering-in-app', route: '?page=rendering-in-app',
     ideFile: 'MyCopilotApp/pages/rendering-in-app/src/TaskBoard.tsx', startLine: 1, endLine: 59,
     extraTabs: [

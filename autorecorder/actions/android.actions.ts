@@ -16,6 +16,7 @@ import { type ActionContext, type PageActionHandler, type PageRecordConfig } fro
 import { humanClick, humanGlide, sleep } from '../core/overlays/cursor';
 import { checkpoint, mark } from '../core/timeline';
 import { voiceGate, voiceHoldMs } from '../core/voice';
+import { beforeNotepad, isFlowV2, V2_TIMING } from '../core/finding-flow';
 import { registerDocEvidence } from '../core/doc-evidence';
 import { loadFindings } from '../core/findings';
 import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
@@ -494,7 +495,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     while (Date.now() - t0 < timeoutMs) {
       // VOICE §4: one `waiting` mark ~8 s after the send, only while no reply has been seen. The gate can wait for
       // the `sent` line; the screen is checked again after it so `waiting` never plays over a visible reply.
-      if (page && sentMarkAt && !replySeenAt && !waitingMarked && Date.now() - sentMarkAt >= 8000) {
+      if (page && sentMarkAt && !replySeenAt && !waitingMarked && Date.now() - sentMarkAt >= (isFlowV2() ? V2_TIMING.waitingAfterMs : 8000)) {
         waitingMarked = true;
         await voiceGate('waiting');
         nodesNow = dump().nodes;
@@ -507,6 +508,11 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
       }
       const now = JSON.stringify(texts(nodesNow));
       if (now !== last) { last = now; stableSince = Date.now(); }
+      // v2 (AUTORECORDER §2c): once a reply is on screen it only has to stay still ~3.5 s, and polling goes on
+      // while the `result` line plays (a late crash still counts), stopping ~3 s before the line ends.
+      else if (page && isFlowV2() && replySeenAt) {
+        if (Date.now() - stableSince >= V2_TIMING.rnSettleMs && voiceHoldMs('result') < 3000) break;
+      }
       // Settle: visible text stops changing for settleMs (after a reply: until streaming ends), or the timeout.
       else if (Date.now() - stableSince >= settleMs) break;
     }
@@ -567,7 +573,7 @@ ${logcat()}`);
       if (!hit) ctx.fail(`The page's result never showed: no "${cfg.expect}" on screen`);
     }
     // The demo stays up until the `result` line (and its `+` lines) ended, then the take goes on.
-    if (page) await sleep(Math.max(1500, voiceHoldMs('result')));
+    if (page) await sleep(isFlowV2() ? voiceHoldMs('result') : Math.max(1500, voiceHoldMs('result')));
     return { texts: finalTexts, fresh, redbox: red, alive, sent };
   });
 }
@@ -577,6 +583,7 @@ const TYPING = { charDelayMs: 34, jitter: 0.65, thinkChance: 0.05 };
 /** The Notepad note, with timeline marks (the doc highlight runs in the doc step, via core/doc-evidence). */
 async function writeFindingNote(page: Page, note: string | undefined, fileName: string): Promise<void> {
   if (!note) return;
+  await beforeNotepad(page); // v2 only: a server's error terminal, after `result` and before the note
   await voiceGate('notepad');
   mark('notepad');
   await openNotepad(page, fileName);

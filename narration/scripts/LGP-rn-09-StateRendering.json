@@ -3,31 +3,43 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So this is the state rendering page, LangGraph Python on React Native, and umm, it doesn't behave like the page says."
+   "text": "So this is the state rendering page, LangGraph Python on React Native, and umm, it doesn't work the way the page says, it's a known one."
   },
   {
    "at": "ide",
-   "text": "Here's the project, the doc's code pasted in."
+   "text": "Here's the project, the progress view and the app file are pasted from the doc."
   },
   {
    "at": "added",
-   "text": "This block, the imports and the set notes tool with its middleware, isn't on the page, I wrote it myself."
+   "text": "And this block in the agent, the imports and the set notes tool with its middleware, isn't on the page, I had to write it myself."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the versions it installed today."
   },
   {
    "at": "demo",
    "text": "Ok, let's open the app."
   },
   {
+   "at": "action",
+   "text": "So the app's up on the state rendering screen, uh, there's the progress view at the top, it says idle, and the chat under it."
+  },
+  {
    "at": "action#2",
-   "text": "I'm asking for a short report on electric cars."
+   "text": "I'm asking for a short report on electric cars, so the status and the counter should change while the agent works."
   },
   {
    "at": "sent",
-   "text": "Hm, taking a sec."
+   "text": "Hm, ok, it's working."
+  },
+  {
+   "at": "waiting",
+   "text": "Still going, umm, give it a moment."
   },
   {
    "at": "result",
-   "text": "The report comes through in the chat, but the progress status never moves off idle."
+   "text": "And the report comes through in the chat, but the progress status never moves off idle."
   },
   {
    "at": "+",
