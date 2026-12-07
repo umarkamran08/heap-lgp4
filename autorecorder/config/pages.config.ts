@@ -114,7 +114,6 @@ export const PAGES = definePages([
   },
   {
     id: 'rendering-in-app', name: "Render agent state in your app", videoName: 'RenderingInApp',
-    findingFlow: 'v2', // owner rollout 2026-12-07, AUTORECORDER §2c
     docPath: 'shared-state/rendering-in-app', route: '?page=rendering-in-app',
     ideFile: 'MyCopilotApp/pages/rendering-in-app/src/TaskBoard.tsx', startLine: 1, endLine: 59,
     extraTabs: [

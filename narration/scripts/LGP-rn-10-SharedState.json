@@ -11,7 +11,7 @@
   },
   {
    "at": "added",
-   "text": "All of this up top wasn't on the page, the set notes tool, the state and the middleware, I had to fill them in."
+   "text": "All of this up top wasn't on the page, the set notes tool, the state and the middleware, so, umm, I had to fill all of them in myself to get it running."
   },
   {
    "at": "versions",
@@ -39,11 +39,15 @@
   },
   {
    "at": "result",
-   "text": "And nothing, there's a CopilotKit error on load, my message never shows up and the agent never answers."
+   "text": "And ok, it calls set notes and the card shows user loves hiking, so it does work here."
   },
   {
    "at": "+",
-   "text": "That's the issue, could you take a look?"
+   "text": "But, umm, only because I wrote the missing pieces myself, the set notes tool, the state and the middleware are never shown on the page or any page it links to."
+  },
+  {
+   "at": "+",
+   "text": "So a reader following the page can't build this agent, that's the issue, it's already reported, please take a look."
   }
  ],
  "page": "shared-state"

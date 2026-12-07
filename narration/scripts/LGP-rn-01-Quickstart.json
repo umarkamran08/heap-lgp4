@@ -43,11 +43,15 @@
   },
   {
    "at": "result",
-   "text": "So the chat does reply, but the runtime is running the built-in agent, there's no LangGraph agent behind it at all."
+   "text": "So the chat does reply, it says hello, but the runtime is running the built-in agent, there's no LangGraph agent behind it at all."
   },
   {
    "at": "+",
-   "text": "That's the issue on this page, please take a look."
+   "text": "And, umm, the page never shows how to plug a LangGraph graph into that runtime, the only place that does it is the readables page."
+  },
+  {
+   "at": "+",
+   "text": "So that's the issue on this page, it's already been reported, please take a look."
   }
  ],
  "page": "quickstart"

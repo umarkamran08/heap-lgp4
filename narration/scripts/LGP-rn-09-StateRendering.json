@@ -3,7 +3,7 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So this is the state rendering page, LangGraph Python on React Native, and umm, it doesn't work the way the page says, it's a known one."
+   "text": "So this is the state rendering page, LangGraph Python on React Native, and umm, it doesn't work the way the page says, it's a known one. The page says the progress view should change while a researcher agent writes a report."
   },
   {
    "at": "ide",
@@ -11,7 +11,7 @@
   },
   {
    "at": "added",
-   "text": "And this block in the agent, the imports and the set notes tool with its middleware, isn't on the page, I had to write it myself."
+   "text": "And this block in the agent, the imports and the set notes tool with its middleware, isn't on the page anywhere, so, uh, I had to write all of that myself just to get the agent to start."
   },
   {
    "at": "versions",
@@ -39,11 +39,15 @@
   },
   {
    "at": "result",
-   "text": "And the report comes through in the chat, but the progress status never moves off idle."
+   "text": "And the report comes through in the chat, but the progress status never moves off idle, it still says zero of something complete."
   },
   {
    "at": "+",
-   "text": "So that's the problem here, please check it."
+   "text": "Umm, that's because the page never gives you a researcher agent, nothing on it ever writes the status or the draft into the state."
+  },
+  {
+   "at": "+",
+   "text": "So that's the problem here, it's already been reported, please check it."
   }
  ],
  "page": "state-rendering"
