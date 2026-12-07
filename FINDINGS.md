@@ -2,7 +2,7 @@
 
 Open doc defects on the React Native section of the LangGraph (Python) docs (Android emulator; iOS not testable on Windows).
 
-Stack: @copilotkit/react-native 1.90.2, @copilotkit/runtime 1.90.2, @ag-ui/client 1.0.5, react-native 0.88.1, react 19.3.0, expo 58.0.26, react-native-streamdown 0.3.0, react-native-worklets 0.14.0, @babel/core 7.29.13 (pinned, see #14) · copilotkit 0.1.97, ag-ui-langgraph 0.1.0, langgraph 1.2.24, langchain 1.4.10, langchain-openai 1.7.4 (backend/uv.lock) · Node 26.7.0, npm 12, Python 3.13 · Windows 11 Pro, Android emulator API 36 x86_64 · docs https://docs.copilotkit.ai/react-native/langgraph-python, snapshot 2026-11-30
+Stack: @copilotkit/react-native 1.91.0, @copilotkit/runtime 1.91.0, @ag-ui/client 1.0.5, react-native 0.88.1, react 19.3.0, expo 58.0.26, react-native-streamdown 0.3.0, react-native-worklets 0.14.1, @babel/core 7.29.13 (pinned, see #14) · copilotkit 0.1.97, ag-ui-langgraph 0.1.0, langgraph 1.2.25, langchain 1.5.2, langchain-openai 1.8.7 (backend/uv.lock) · Node 26.7.0, npm 12, Python 3.13 · Windows 11 Pro, Android emulator API 36 x86_64 · docs https://docs.copilotkit.ai/react-native/langgraph-python, snapshot 2026-12-06
 
 Pages marked "not probed here yet" carry the status already reported for them; the first CI run confirms or clears each one.
 
