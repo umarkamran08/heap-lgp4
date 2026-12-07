@@ -15,6 +15,7 @@ export const SKIP_RECORDING: Record<string, string> = {};
 export const PAGES = definePages([
   {
     id: 'quickstart', name: "Quickstart", videoName: 'Quickstart',
+    findingFlow: 'v2', // owner rollout 2026-12-07, AUTORECORDER §2c
     docPath: '', route: '?page=quickstart',
     ideFile: 'MyCopilotApp/package.json', startLine: 1, endLine: 68,
     extraTabs: [

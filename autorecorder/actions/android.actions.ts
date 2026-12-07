@@ -239,6 +239,7 @@ async function toViewport(page: Page, x: number, y: number, devW: number, devH: 
 async function tapNode(page: Page | null, node: UiNode, what: string, devW: number, devH: number, at?: [number, number]): Promise<void> {
   const [x, y] = at ?? center(node);
   if (page) {
+    if (isFlowV2()) await voiceGate('click'); // v2: a voiced tap (VOICE §5d `click` line) waits for the line before it
     mark('click', what);
     const pt = await toViewport(page, x, y, devW, devH);
     if (pt) { await humanGlide(page, pt.x, pt.y, 22); await humanClick(page); }
