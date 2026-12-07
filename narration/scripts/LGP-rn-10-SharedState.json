@@ -3,51 +3,35 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, shared state page for LangGraph Python on React Native, and umm, this one's already been reported, here's what happens."
+   "text": "Alright, shared state page for LangGraph Python on React Native, I'm reporting a problem on this one."
   },
   {
    "at": "ide",
-   "text": "This is my project, the notes card from the page, umm, and the agent file."
+   "text": "This is my project, umm, the agent and app code from the page."
   },
   {
    "at": "added",
-   "text": "All of this up top wasn't on the page, the set notes tool, the state and the middleware, so, umm, I had to fill all of them in myself to get it running."
-  },
-  {
-   "at": "versions",
-   "text": "And these are the versions it installed today."
+   "text": "All of this up top wasn't on the page, the set notes tool, the state and the middleware, I had to fill them in."
   },
   {
    "at": "demo",
    "text": "Let's try it."
   },
   {
-   "at": "action",
-   "text": "So the app's open on the shared state screen, uh, the notes card from the doc and the chat below it."
-  },
-  {
    "at": "action#2",
-   "text": "I'm telling it that I love hiking, so, umm, it should save that as a note and the card should show it."
+   "text": "Telling it that I love hiking."
   },
   {
    "at": "sent",
    "text": "Ok, give it a moment."
   },
   {
-   "at": "waiting",
-   "text": "Hmm, still waiting."
-  },
-  {
    "at": "result",
-   "text": "And ok, it calls set notes and the card shows user loves hiking, so it does work here."
+   "text": "And nothing, there's a CopilotKit error on load, my message never shows up and the agent never answers."
   },
   {
    "at": "+",
-   "text": "But, umm, only because I wrote the missing pieces myself, the set notes tool, the state and the middleware are never shown on the page or any page it links to."
-  },
-  {
-   "at": "+",
-   "text": "So a reader following the page can't build this agent, that's the issue, it's already reported, please take a look."
+   "text": "That's the issue, could you take a look?"
   }
  ],
  "page": "shared-state"
