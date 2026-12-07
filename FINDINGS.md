@@ -50,10 +50,10 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 **Dev blockers**
 
-**#7 The agent never replies (runtime_info error on load), and `set_notes` / `PreferencesInjectorMiddleware` are never shown.** Already reported (❌).
+**#7 `set_notes`, `PreferencesInjectorMiddleware` and `AgentState` are never shown, on the page or any linked page.** Already reported (❌).
 - **Doc:** `shared_state_read_write.py` shows only `create_agent(..., tools=[set_notes], middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()])`; its imports, `AgentState`, `set_notes` and `PreferencesInjectorMiddleware` are left to the reader.
 - **Harness:** the missing pieces are added in `backend/shared_state_read_write.py` (`ADDED:`).
-- **Result (CI runs 47693036132 and 47770172347, CopilotKit 1.91.0):** even with the added pieces, a red `[CopilotKit] Error (runtime_info_f…)` pill shows on load; the sent message never appears in the chat and the agent never replies. The runtime logs `Received a single-route request envelope ({ method: "..." }) but this runtime is mounted in multi-route mode` for `/shared-state/api/copilotkit`. The page's provider (`CopilotKitProvider runtimeUrl`, as in the quickstart) sets no `useSingleEndpoint`.
+- **Harness note (not a doc finding):** in CI runs 47693036132 and 47770172347 a red `[CopilotKit] Error (runtime_info_f…)` pill showed on load and the agent never replied. A local check of the harness runtime on CopilotKit 1.91.0 (2026-12-07) answers `GET /shared-state/api/copilotkit/info` with 200, and State Rendering (same backend and provider wiring) replies, so the error is harness/runtime-side, still to be debugged before a retake.
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/rendering-in-app)
 
@@ -97,8 +97,8 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 **Dev blockers**
 
-**#15 No frontend code on the page.** Already reported (❌); not probed here yet.
-- **Doc:** "UI preferences the model should see: Publish them with your frontend's agent-context API"; the page gives Python fragments only (`graph` and `AgentState` are never defined).
+**#15 The frontend half is sent to Agent Config, which has only web (Next.js) code.** Already reported (❌); not probed here yet.
+- **Doc:** "UI preferences the model should see: Publish them with your frontend's agent-context API; see Agent Config"; Agent Config's Code tab is the web demo only (#3). The page itself gives Python fragments only (`graph` and `AgentState` are never defined).
 - **Harness:** `build_agent` around the Frontend Tools graph (`backend/configurable_main.py`, `ADDED:`), app screen `MyCopilotApp/pages/configurable/`.
 
 ### [Subgraphs](https://docs.copilotkit.ai/react-native/langgraph-python/subgraphs)
@@ -113,9 +113,9 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 **Dev blockers**
 
-**#11 No frontend code on the page.** Already reported (❌); not probed here yet.
-- **Doc:** Python middleware only; no app code to try the guardrails from React Native.
-- Also: `tools=[...]` makes `create_agent` raise `ValueError: The first argument must be a string or a callable with a __name__`; `screen_input`, `redact_sensitive` and `tool_call_allowed` are left to the reader.
+**#11 Undefined helpers, and no shown way to connect the agent to the React Native runtime.** Already reported (❌); not probed here yet.
+- **Doc:** `screen_input`, `redact_sensitive` and `tool_call_allowed` are never defined; `tools=[...]` makes `create_agent` raise `ValueError: The first argument must be a string or a callable with a __name__`.
+- The page is Python middleware only, and "Try it" uses the chat, but no reachable page shows how to serve this LangGraph agent to the React Native runtime (the quickstart hosts a `BuiltInAgent`, #13).
 
 ### [Sub-agents](https://docs.copilotkit.ai/react-native/langgraph-python/multi-agent/subagents)
 
