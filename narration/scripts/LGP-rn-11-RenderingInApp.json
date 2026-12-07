@@ -14,8 +14,12 @@
    "text": "Alright, let's see it running."
   },
   {
+   "at": "click",
+   "text": "First I'm ticking off the prototype task right on the board."
+  },
+  {
    "at": "action#2",
-   "text": "I'm asking it to add a launch post task."
+   "text": "Now I'm asking the assistant if that task is done."
   },
   {
    "at": "sent",
@@ -23,7 +27,7 @@
   },
   {
    "at": "result",
-   "text": "The board renders the state fine, but uh, the agent doesn't really pick up state that's set from the app."
+   "text": "The board shows my change, but the agent doesn't pick up the state I set from the app."
   },
   {
    "at": "+",

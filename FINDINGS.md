@@ -50,9 +50,10 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 **Dev blockers**
 
-**#7 `set_notes` and `PreferencesInjectorMiddleware` are never shown.** Already reported (❌); not probed here yet.
+**#7 The agent never replies (runtime_info error on load), and `set_notes` / `PreferencesInjectorMiddleware` are never shown.** Already reported (❌).
 - **Doc:** `shared_state_read_write.py` shows only `create_agent(..., tools=[set_notes], middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()])`; its imports, `AgentState`, `set_notes` and `PreferencesInjectorMiddleware` are left to the reader.
 - **Harness:** the missing pieces are added in `backend/shared_state_read_write.py` (`ADDED:`).
+- **Result (CI runs 47693036132 and 47770172347, CopilotKit 1.91.0):** even with the added pieces, a red `[CopilotKit] Error (runtime_info_f…)` pill shows on load; the sent message never appears in the chat and the agent never replies. The runtime logs `Received a single-route request envelope ({ method: "..." }) but this runtime is mounted in multi-route mode` for `/shared-state/api/copilotkit`. The page's provider (`CopilotKitProvider runtimeUrl`, as in the quickstart) sets no `useSingleEndpoint`.
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/rendering-in-app)
 

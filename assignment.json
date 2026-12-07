@@ -422,7 +422,7 @@
     7
    ],
    "notes": [
-    "Issue: set_notes and PreferencesInjectorMiddleware are never shown."
+    "Issue: a CopilotKit runtime_info error shows on load and the agent never replies; set_notes and PreferencesInjectorMiddleware are never shown."
    ],
    "block": null,
    "links": [
@@ -446,7 +446,7 @@
     "evidence": [
      {
       "text": "middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()],",
-      "caption": "PreferencesInjectorMiddleware never defined (FINDINGS.md #7)"
+      "caption": "runtime_info error on load, no reply; PreferencesInjectorMiddleware never defined (FINDINGS.md #7)"
      }
     ]
    }

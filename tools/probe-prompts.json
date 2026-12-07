@@ -76,18 +76,24 @@
     "expect": "• "
   },
   "rendering-in-app": {
-    "prompt": "Add a task called Write the launch post",
+    "prompt": "Is the Build a prototype task done? Answer yes or no",
     "tap": "↑",
     "input": "last",
     "hideKeyboardBeforeSend": true,
-    "expect": "Write the launch post",
+    "expect": "yes",
     "before": [
       {
-        "waitfor": "Ask the assistant",
+        "waitfor": "Build a prototype",
         "timeout": 90
       },
       {
-        "wait": 5
+        "wait": 3
+      },
+      {
+        "tap": "Build a prototype"
+      },
+      {
+        "wait": 3
       },
       {
         "tap": "Ask the assistant"
