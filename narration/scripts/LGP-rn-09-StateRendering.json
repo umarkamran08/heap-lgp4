@@ -11,35 +11,19 @@
   },
   {
    "at": "added",
-   "text": "This block up top, the imports and the preferences type, isn't on the page, I wrote it myself."
-  },
-  {
-   "at": "added#2",
-   "text": "Then the agent state class, with preferences and notes, also mine."
-  },
-  {
-   "at": "added#3",
-   "text": "Here's the set notes tool, the page uses it but never defines it."
-  },
-  {
-   "at": "added#4",
-   "text": "And the preferences middleware, same thing, the page never shows it, so I had to write the whole class myself."
-  },
-  {
-   "at": "versions",
-   "text": "And these are the package versions it installed today."
+   "text": "This block, the imports and the set notes tool with its middleware, isn't on the page, I wrote it myself."
   },
   {
    "at": "demo",
-   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
+   "text": "Ok, let's open the app."
   },
   {
    "at": "action#2",
-   "text": "Alright, I'm tapping the chat box and asking for a short report on electric cars, then I'll hit send."
+   "text": "I'm asking for a short report on electric cars."
   },
   {
    "at": "sent",
-   "text": "Ok, it's sent. Hm, the agent's taking a sec to start on it, let's wait."
+   "text": "Hm, taking a sec."
   },
   {
    "at": "result",

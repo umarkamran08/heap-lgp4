@@ -3,19 +3,15 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So, this one's the render agent state in your app page, LangGraph Python on React Native. The team flagged it, so let's check it again."
+   "text": "So, this one's the render agent state in your app page, LangGraph Python on React Native, there's a minor thing here."
   },
   {
    "at": "ide",
    "text": "My project, with the doc's snippets as they are."
   },
   {
-   "at": "versions",
-   "text": "And these are the versions I got today."
-  },
-  {
    "at": "demo",
-   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
+   "text": "Alright, let's see it running."
   },
   {
    "at": "click",
@@ -23,19 +19,19 @@
   },
   {
    "at": "action#2",
-   "text": "Now I'm tapping the chat box and asking the assistant if that task is done, then sending it."
+   "text": "Now I'm asking the assistant if that task is done."
   },
   {
    "at": "sent",
-   "text": "Ok, it's on it. The agent should read the board's state on this turn, let's give it a moment."
+   "text": "Ok, it's on it."
   },
   {
    "at": "result",
-   "text": "Ok, the agent answered. Let's see if its reply matches the board, with the task I just ticked off."
+   "text": "The board shows my change, but the agent doesn't pick up the state I set from the app."
   },
   {
    "at": "+",
-   "text": "So that's how this page behaves today, thanks."
+   "text": "Minor, but worth fixing."
   }
  ],
  "page": "rendering-in-app"

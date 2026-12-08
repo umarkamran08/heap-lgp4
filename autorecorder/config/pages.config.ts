@@ -92,7 +92,7 @@ export const PAGES = definePages([
     prompt: "What is the weather in San Francisco?",
   },
   {
-    id: 'state-rendering', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "State Rendering", videoName: 'StateRendering',
+    id: 'state-rendering', name: "State Rendering", videoName: 'StateRendering',
     docPath: 'generative-ui/state-rendering', route: '?page=state-rendering',
     ideFile: 'MyCopilotApp/pages/state-rendering/src/ResearchProgress.tsx', startLine: 1, endLine: 29,
     extraTabs: [
@@ -102,7 +102,7 @@ export const PAGES = definePages([
     prompt: "Write a short report on electric cars.",
   },
   {
-    id: 'shared-state', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Shared State", videoName: 'SharedState',
+    id: 'shared-state', name: "Shared State", videoName: 'SharedState',
     docPath: 'shared-state', route: '?page=shared-state',
     ideFile: 'MyCopilotApp/pages/shared-state/src/NotesCard.tsx', startLine: 1, endLine: 34,
     extraTabs: [
@@ -111,7 +111,7 @@ export const PAGES = definePages([
     prompt: "Remember that I like hiking.",
   },
   {
-    id: 'rendering-in-app', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Render agent state in your app", videoName: 'RenderingInApp',
+    id: 'rendering-in-app', name: "Render agent state in your app", videoName: 'RenderingInApp',
     docPath: 'shared-state/rendering-in-app', route: '?page=rendering-in-app',
     ideFile: 'MyCopilotApp/pages/rendering-in-app/src/TaskBoard.tsx', startLine: 1, endLine: 59,
     extraTabs: [
