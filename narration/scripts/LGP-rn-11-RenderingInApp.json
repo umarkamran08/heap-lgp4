@@ -35,7 +35,11 @@
   },
   {
    "at": "+",
-   "text": "Ok, almost there, then I'll type my question."
+   "text": "It's taking its time, the chat panel has to load the whole conversation on this emulator, umm, so this part is always slow."
+  },
+  {
+   "at": "+",
+   "text": "Ok, it should be up any second now, then I'll type my question into the chat box."
   },
   {
    "at": "action#2",
@@ -44,10 +48,6 @@
   {
    "at": "sent",
    "text": "Ok, it's on it. The agent should read the board's state on this turn, let's give it a moment."
-  },
-  {
-   "at": "waiting",
-   "text": "Hm, it's still thinking, the reply takes a bit on this setup."
   },
   {
    "at": "result",

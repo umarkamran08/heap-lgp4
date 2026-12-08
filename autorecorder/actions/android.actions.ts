@@ -272,17 +272,17 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext): P
     // HARNESS (recorder): run 47785295035 (2026-12-07, rendering-in-app): the tap on "Build a prototype" never
     // toggled the task, so the take asked the agent about a board nobody changed. Check the strike-through on
     // screen after each tap; the state is read before every retry so a late toggle is never undone.
-    // HARNESS (recorder): run 48035702277 (2026-12-08, v2): tap retries sat silent between voiced lines (v2 pages
-    // must not go > 4 s without voice). v2 caps the retries at 2 and waits less after each tap.
+    // HARNESS (recorder): runs 48035702277 / 48046840022 (2026-12-08, v2): a retry tap took the next `click` line
+    // (click#2) and left the chat-sheet wait silent. v2: only the first tap is voiced and marked; retries tap silently.
     let ok = false;
-    const tries = isFlowV2() ? 2 : 3, settleMs = isFlowV2() ? 1500 : 2500;
-    for (let k = 0; k < tries && !ok; k++) {
+    for (let k = 0; k < 3 && !ok; k++) {
       const n = await waitForText(step.tapStrike, step.timeout ?? 10);
       if (!n) break;
       if (k > 0 && isStruckThrough(n.bounds)) { ok = true; break; }
       const d = deviceSize(dump().nodes);
-      await tapNode(page, n, step.tapStrike, d.w, d.h);
-      await sleep(settleMs);
+      if (k > 0 && isFlowV2()) { tapXY(...center(n)); log('tap', `${step.tapStrike} (retry ${k}, unvoiced)`); }
+      else await tapNode(page, n, step.tapStrike, d.w, d.h);
+      await sleep(2500);
       const after = findText(dump().nodes, step.tapStrike);
       ok = !!after && isStruckThrough(after.bounds) === true;
       log('strike-through check', `${step.tapStrike}: ${ok ? 'struck through' : 'not struck through'} (try ${k + 1})`);

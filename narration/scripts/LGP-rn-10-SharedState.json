@@ -3,7 +3,7 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, shared state page for LangGraph Python on React Native. The page says the agent and the app share state both ways, and umm, I'm reporting a problem on this one."
+   "text": "Alright, shared state page for LangGraph Python on React Native. The page says the agent and the app share state both ways, so the agent can read my preferences and write notes back, and umm, I'm reporting a problem on this one."
   },
   {
    "at": "ide",
