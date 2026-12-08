@@ -3,59 +3,35 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So, this one's the render agent state in your app page, LangGraph Python on React Native. The team flagged it, so let's check it again."
+   "text": "So, this one's the render agent state in your app page, LangGraph Python on React Native, there's a minor thing here."
   },
   {
    "at": "ide",
-   "text": "My project, with the doc's snippets as they are, the task board and the agent that should read it."
-  },
-  {
-   "at": "versions",
-   "text": "And these are the versions I got today."
+   "text": "My project, with the doc's snippets as they are."
   },
   {
    "at": "demo",
-   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
+   "text": "Alright, let's see it running."
   },
   {
    "at": "click",
-   "text": "First I'm ticking off the prototype task right on the board, so it shows as done in the app's state."
-  },
-  {
-   "at": "click",
-   "text": "Now I'm opening the assistant. The chat sheet is slow to come up on the emulator, so, umm, give it a few seconds."
-  },
-  {
-   "at": "+",
-   "text": "The board stays the same underneath, with the prototype task crossed out, that's the state the agent should read on its next turn."
-  },
-  {
-   "at": "+",
-   "text": "Still loading the chat, the emulator on the build machine is not the fastest."
-  },
-  {
-   "at": "+",
-   "text": "It's taking its time, the chat panel has to load the whole conversation on this emulator, umm, so this part is always slow."
-  },
-  {
-   "at": "+",
-   "text": "Ok, it should be up any second now, then I'll type my question into the chat box."
+   "text": "First I'm ticking off the prototype task right on the board."
   },
   {
    "at": "action#2",
-   "text": "Now I'm tapping the chat box and asking the assistant if that task is done, yes or no, then sending it."
+   "text": "Now I'm asking the assistant if that task is done."
   },
   {
    "at": "sent",
-   "text": "Ok, it's on it. The agent should read the board's state on this turn, let's give it a moment."
+   "text": "Ok, it's on it."
   },
   {
    "at": "result",
-   "text": "Ok, the agent answered. Let's see if its reply matches the board, with the task I just ticked off."
+   "text": "Ok, the agent answered. Let's compare its reply with what the board shows."
   },
   {
    "at": "+",
-   "text": "So that's how this page behaves today, thanks."
+   "text": "Minor, but worth fixing."
   }
  ],
  "page": "rendering-in-app"
