@@ -7,31 +7,47 @@
   },
   {
    "at": "ide",
-   "text": "Here's the project, the doc's code pasted in."
+   "text": "Here's the project, the doc's code pasted in, the agent and the progress card. Now, the parts I had to add."
   },
   {
    "at": "added",
-   "text": "This block, the imports and the set notes tool with its middleware, isn't on the page, I wrote it myself."
+   "text": "This block up top, the imports and the preferences type, isn't on the page, I wrote it myself."
+  },
+  {
+   "at": "added",
+   "text": "Then the agent state class, with preferences and notes, also mine."
+  },
+  {
+   "at": "added",
+   "text": "Here's the set notes tool, the page uses it but never defines it."
+  },
+  {
+   "at": "added",
+   "text": "And the preferences middleware, same thing, the page never shows it, so I had to write the whole class myself."
+  },
+  {
+   "at": "versions",
+   "text": "And these are the package versions it installed today."
   },
   {
    "at": "demo",
-   "text": "Ok, let's open the app."
+   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
   },
   {
    "at": "action#2",
-   "text": "I'm asking for a short report on electric cars."
+   "text": "Alright, I'm tapping the chat box and asking for a short report on electric cars, then I'll hit send and see what the card does."
   },
   {
    "at": "sent",
-   "text": "Hm, taking a sec."
+   "text": "Ok, it's sent. Hm, the agent's taking a sec to start on it, let's wait."
   },
   {
    "at": "result",
-   "text": "The report comes through in the chat, but the progress status never moves off idle."
+   "text": "Ok, something came back. Let's look at the chat and the progress card, and compare them with what the page promised."
   },
   {
    "at": "+",
-   "text": "So that's the problem here, please check it."
+   "text": "So that's how this page behaves today, please check it."
   }
  ],
  "page": "state-rendering"
