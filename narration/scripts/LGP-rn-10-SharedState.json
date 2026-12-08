@@ -14,6 +14,22 @@
    "text": "All of this up top wasn't on the page, the set notes tool, the state and the middleware, I had to fill them in."
   },
   {
+   "at": "added",
+   "text": "The state classes, preferences and notes, I added those too."
+  },
+  {
+   "at": "added",
+   "text": "This set notes tool, the page calls it but never shows it."
+  },
+  {
+   "at": "added",
+   "text": "And this preferences injector middleware, also missing from the page."
+  },
+  {
+   "at": "versions",
+   "text": "And here are the versions it installed today."
+  },
+  {
    "at": "demo",
    "text": "Let's try it."
   },

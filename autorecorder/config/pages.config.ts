@@ -92,7 +92,7 @@ export const PAGES = definePages([
     prompt: "What is the weather in San Francisco?",
   },
   {
-    id: 'state-rendering', name: "State Rendering", videoName: 'StateRendering',
+    id: 'state-rendering', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "State Rendering", videoName: 'StateRendering',
     docPath: 'generative-ui/state-rendering', route: '?page=state-rendering',
     ideFile: 'MyCopilotApp/pages/state-rendering/src/ResearchProgress.tsx', startLine: 1, endLine: 29,
     extraTabs: [
@@ -102,7 +102,7 @@ export const PAGES = definePages([
     prompt: "Write a short report on electric cars.",
   },
   {
-    id: 'shared-state', name: "Shared State", videoName: 'SharedState',
+    id: 'shared-state', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Shared State", videoName: 'SharedState',
     docPath: 'shared-state', route: '?page=shared-state',
     ideFile: 'MyCopilotApp/pages/shared-state/src/NotesCard.tsx', startLine: 1, endLine: 34,
     extraTabs: [
@@ -111,7 +111,7 @@ export const PAGES = definePages([
     prompt: "Remember that I like hiking.",
   },
   {
-    id: 'rendering-in-app', name: "Render agent state in your app", videoName: 'RenderingInApp',
+    id: 'rendering-in-app', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Render agent state in your app", videoName: 'RenderingInApp',
     docPath: 'shared-state/rendering-in-app', route: '?page=rendering-in-app',
     ideFile: 'MyCopilotApp/pages/rendering-in-app/src/TaskBoard.tsx', startLine: 1, endLine: 59,
     extraTabs: [
@@ -186,7 +186,7 @@ export const PAGES = definePages([
     prompt: "Send an email to alex@example.com saying the launch moved to Friday.",
   },
   {
-    id: 'readables-graph', name: "Readables (custom graph)", videoName: 'ReadablesCustomGraph',
+    id: 'readables-graph', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Readables (custom graph)", videoName: 'ReadablesCustomGraph',
     shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'agent-app-context', route: '?page=readables-graph',
     ideFile: 'MyCopilotApp/pages/readables-graph/src/YourComponent.tsx', startLine: 1, endLine: 23,
@@ -196,7 +196,7 @@ export const PAGES = definePages([
     prompt: "Who are my colleagues?",
   },
   {
-    id: 'readables-prebuilt', name: "Readables (prebuilt agent)", videoName: 'ReadablesPrebuiltAgent',
+    id: 'readables-prebuilt', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Readables (prebuilt agent)", videoName: 'ReadablesPrebuiltAgent',
     shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'agent-app-context', route: '?page=readables-prebuilt',
     ideFile: 'MyCopilotApp/pages/readables-prebuilt/src/YourComponent.tsx', startLine: 1, endLine: 23,
@@ -206,7 +206,7 @@ export const PAGES = definePages([
     prompt: "Who are my colleagues?",
   },
   {
-    id: 'configurable', name: "Configurable", videoName: 'Configurable',
+    id: 'configurable', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Configurable", videoName: 'Configurable',
     shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'configurable', route: '?page=configurable',
     ideFile: 'backend/configurable_main.py', startLine: 1, endLine: 17,
@@ -218,7 +218,7 @@ export const PAGES = definePages([
   {
     // Subgraphs: no frontend code on the page ("subscribe to the agent state in your frontend:" ends there).
     // The Code tab is web React (Next.js) only. docOnly: no route on the device.
-    id: 'subgraphs', name: "Subgraphs", videoName: 'Subgraphs',
+    id: 'subgraphs', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Subgraphs", videoName: 'Subgraphs',
     shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only (owner 2026-12-04)
     docPath: 'subgraphs', route: '?page=subgraphs',
     docOnly: true,
@@ -226,7 +226,7 @@ export const PAGES = definePages([
     prompt: "",
   },
   {
-    id: 'guardrails', name: "Guardrails & DLP", videoName: 'Guardrails',
+    id: 'guardrails', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Guardrails & DLP", videoName: 'Guardrails',
     shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'guardrails', route: '?page=guardrails',
     ideFile: 'backend/guardrails_agent.py', startLine: 1, endLine: 26,
@@ -236,7 +236,7 @@ export const PAGES = definePages([
     prompt: "My email is jane@example.com. Repeat back exactly the email address you received from me.",
   },
   {
-    id: 'subagents', name: "Sub-agents", videoName: 'Subagents',
+    id: 'subagents', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Sub-agents", videoName: 'Subagents',
     shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'multi-agent/subagents', route: '?page=subagents',
     ideFile: 'backend/subagents.py', startLine: 1, endLine: 299,
