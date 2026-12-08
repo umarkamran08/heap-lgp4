@@ -1,0 +1,9 @@
+{
+ "text": "Ok, I'm tapping into the chat box and telling it that I love hiking, then sending it.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 6.084,
+ "file": "206e41fea88a736a82c57dc4f1283f0e.mp3",
+ "clip": "LGP-rn-10-SharedState",
+ "at": "action#2"
+}

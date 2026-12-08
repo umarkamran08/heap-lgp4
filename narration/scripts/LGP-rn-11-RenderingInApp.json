@@ -15,7 +15,7 @@
   },
   {
    "at": "demo",
-   "text": "Alright, let's see it running."
+   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
   },
   {
    "at": "click",
@@ -23,11 +23,11 @@
   },
   {
    "at": "action#2",
-   "text": "Now I'm asking the assistant if that task is done."
+   "text": "Now I'm tapping the chat box and asking the assistant if that task is done, then sending it."
   },
   {
    "at": "sent",
-   "text": "Ok, it's on it."
+   "text": "Ok, it's on it. The agent should read the board's state on this turn, let's give it a moment."
   },
   {
    "at": "result",
