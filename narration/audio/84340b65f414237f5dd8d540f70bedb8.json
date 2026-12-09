@@ -1,0 +1,9 @@
+{
+ "text": "Alright, shared state page for LangGraph Python on React Native, the agent and app share state both ways, and I'm reporting a problem on this one.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 9.381,
+ "file": "84340b65f414237f5dd8d540f70bedb8.mp3",
+ "clip": "LGP-rn-10-SharedState",
+ "at": "doc"
+}
