@@ -1,6 +1,6 @@
 {
  "root": "react-native/langgraph-python",
- "savedAt": "2026-12-06",
+ "savedAt": "2026-12-09",
  "pages": [
   {
    "url": "/react-native/langgraph-python",
@@ -53,6 +53,11 @@
    "group": "Basics > Chat"
   },
   {
+   "url": "/react-native/langgraph-python/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
    "url": "/react-native/langgraph-python/custom-look-and-feel/markdown",
    "name": "Markdown Rendering",
    "group": "Basics > Custom Look and Feel"
@@ -60,11 +65,6 @@
   {
    "url": "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
    "name": "Headless UI",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/react-native/langgraph-python/multimodal-attachments",
-   "name": "Multimodal Attachments",
    "group": "Basics > Custom Look and Feel"
   },
   {

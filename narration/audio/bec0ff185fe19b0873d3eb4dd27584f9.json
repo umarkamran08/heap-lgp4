@@ -1,0 +1,9 @@
+{
+ "text": "The idea is simple enough. I tell the assistant something about myself, it keeps that in its state, and the notes card on the screen shows what it saved.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 9.752,
+ "file": "bec0ff185fe19b0873d3eb4dd27584f9.mp3",
+ "clip": "LGP-rn-10-SharedState",
+ "at": "+"
+}

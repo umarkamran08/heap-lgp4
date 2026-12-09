@@ -4,4 +4,4 @@ Review each change (DRIFT.md), update the harness, then `drift.mjs --sync=<docPa
 
 | Page | Recorder ids | Why |
 |---|---|---|
-| [webmcp](https://docs.copilotkit.ai/react-native/langgraph-python/webmcp) | - | HIGH code, structure (+104 / -27) |
+| [webmcp](https://docs.copilotkit.ai/react-native/langgraph-python/webmcp) | - | HIGH code, structure (+111 / -117) |

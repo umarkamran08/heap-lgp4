@@ -3,7 +3,15 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, shared state page for LangGraph Python on React Native, I'm reporting a problem on this one."
+   "text": "Alright, shared state page for LangGraph Python on React Native. The page says the agent and the app share state both ways, so the agent can read my preferences and write notes back, and umm, I'm reporting a problem on this one."
+  },
+  {
+   "at": "+",
+   "text": "The idea is simple enough. I tell the assistant something about myself, it keeps that in its state, and the notes card on the screen shows what it saved."
+  },
+  {
+   "at": "+",
+   "text": "But the agent side needs pieces the page never shows, so let's look."
   },
   {
    "at": "ide",
@@ -11,27 +19,43 @@
   },
   {
    "at": "added",
-   "text": "All of this up top wasn't on the page, the set notes tool, the state and the middleware, I had to fill them in."
+   "text": "All of this up top, the imports and the preferences type, wasn't on the page, I had to fill it in."
+  },
+  {
+   "at": "added",
+   "text": "The agent state class, preferences and notes, I added that too."
+  },
+  {
+   "at": "added",
+   "text": "This set notes tool, the page calls it but never shows it."
+  },
+  {
+   "at": "added",
+   "text": "And this preferences injector middleware, also missing from the page, so I wrote it from what the page describes."
+  },
+  {
+   "at": "versions",
+   "text": "And here are the versions it installed today."
   },
   {
    "at": "demo",
-   "text": "Let's try it."
+   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
   },
   {
    "at": "action#2",
-   "text": "Telling it that I love hiking."
+   "text": "Ok, I'm tapping into the chat box and telling it that I love hiking, so it has something to remember, then sending it."
   },
   {
    "at": "sent",
-   "text": "Ok, give it a moment."
+   "text": "Ok, that's sent, give it a moment, the agent should answer and save a note."
   },
   {
    "at": "result",
-   "text": "Ok, the agent answers and saves the note, but only because of the set notes tool and the middleware I wrote myself."
+   "text": "Ok, the agent answers and the note gets saved, but only because of the set notes tool and the middleware I wrote myself."
   },
   {
    "at": "+",
-   "text": "That's the issue, could you take a look?"
+   "text": "Without those added parts the page doesn't run, so please add them to the docs."
   }
  ],
  "page": "shared-state"

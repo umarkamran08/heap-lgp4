@@ -1,6 +1,6 @@
 {
  "root": "react-native/langgraph-python",
- "savedAt": "2026-12-06",
+ "savedAt": "2026-12-09",
  "pages": {
   "/react-native/langgraph-python/multi-agent/subagents": [
    "/react-native/langgraph-python/shared-state",
@@ -123,6 +123,7 @@
    "/react-native/langgraph-python/backend/copilot-runtime",
    "/react-native/langgraph-python/backend/runtime-endpoints",
    "/react-native/langgraph-python/frontend-tools",
+   "/react-native/langgraph-python/intelligence/learned-skills",
    "/react-native/langgraph-python/intelligence/overview",
    "/react-native/langgraph-python/intelligence/quickstart",
    "/react-native/langgraph-python/learning",
