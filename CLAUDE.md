@@ -19,7 +19,7 @@ Docs QA harness for CopilotKit + LangGraph (Python) (react-native): https://docs
 
 ## This repo
 
-- GitHub: `MMMustafakamran/heap-lgp4` (branch `main`).
+- GitHub: `umarkamran08/heap-lgp4` (branch `main`).
 - Ports (never 3000 / 8000):
   - **8310**: Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8310
   - **8311**: quickstart Copilot Runtime (MyCopilotApp/server.ts)
