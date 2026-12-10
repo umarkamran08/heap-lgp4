@@ -6,6 +6,10 @@
    "text": "Alright, shared state page for LangGraph Python on React Native, the agent and app share state both ways, and I'm reporting a problem on this one."
   },
   {
+   "at": "+",
+   "text": "There's a fair bit of code on this page, and, umm, some of what that code needs just isn't shown anywhere."
+  },
+  {
    "at": "ide",
    "text": "This is my project, umm, the agent and app code from the page, and the idea is I tell it something about myself and the notes card shows what the agent saved, but the agent side needs pieces the page never shows."
   },

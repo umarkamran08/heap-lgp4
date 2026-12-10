@@ -6,6 +6,10 @@
    "text": "So this is the state rendering page, LangGraph Python on React Native, and umm, it doesn't behave like the page says."
   },
   {
+   "at": "+",
+   "text": "It's been reported before, so, umm, I'm going through the page again to see if it's any better now."
+  },
+  {
    "at": "ide",
    "text": "Here's the project, the doc's code pasted in, the agent and the progress card. Now, the parts I had to add."
   },
