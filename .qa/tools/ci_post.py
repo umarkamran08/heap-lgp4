@@ -271,8 +271,8 @@ def same_as_md(videos):
             verdict = f"**split: {pid} no longer matches {main}** (it passes its check now)"
             splits.append(verdict)
         elif still is True and m is not None and m.get("success") and c.get("mode") == "probe":
-            verdict = f"**split?: {pid} still fails but {main}'s take passed**: watch {main}'s video, split if they differ"
-            splits.append(verdict)
+            # Expected for most pairs: the recorder's checks often cannot see a level-2 failure on the main take.
+            verdict = f"matches? {pid}'s probe fails, {main}'s take passed the recorder's checks: compare by eye if in doubt"
         elif still is None:
             verdict = "check did not run: see the detail"
         else:

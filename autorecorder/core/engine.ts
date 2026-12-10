@@ -1522,7 +1522,8 @@ export class RecordingEngine {
       const ev = config.findingEvidence ?? all.FINDING_EVIDENCE[config.id] ?? [];
       if (!ev.length) detail = 'no evidence text to look up';
       else {
-        const browser = await this.browserFor([], !this.opts.headed);
+        // Its own short-lived browser: the shared one must keep openStage's launch flags for the takes.
+        const browser = await chromium.launch({ headless: !this.opts.headed });
         const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
         const page = await context.newPage();
         try {
@@ -1541,10 +1542,13 @@ export class RecordingEngine {
           detail = `doc check failed: ${diagnoseError(e, 'doc-page')}`;
         } finally {
           await context.close().catch(() => {});
+          await browser.close().catch(() => {});
         }
       }
     } else {
       const wasFast = isFast();
+      // probePage launches the shared browser headless when none is up yet; the takes need openStage's flags.
+      const hadBrowser = !!this.browser?.isConnected();
       setFast(true);
       try {
         const r = await this.probePage(config);
@@ -1556,6 +1560,10 @@ export class RecordingEngine {
         detail = `probe crashed: ${e instanceof Error ? e.message : String(e)}`;
       } finally {
         setFast(wasFast);
+        if (!hadBrowser && this.browser) {
+          await this.browser.close().catch(() => {});
+          this.browser = undefined;
+        }
       }
     }
     rec.stillFails = stillFails;
@@ -2192,6 +2200,18 @@ export class RecordingEngine {
       mark('demo');
       console.log(`\n🚀 Step 3: Opening Demo (${config.demoUrl})...`);
       console_ = captureConsole(page);
+      // AUTORECORDER §2a: the covered pages, after this page's own result (armed before the demo loads, so a
+      // demo that fails at load still shows them). The demo's console capture stops first: the docs site's
+      // own console errors are not the app's.
+      if (isFlowV2() && covered.length) {
+        armAlso(async (p) => {
+          console_?.stop();
+          await this.showAlsoPages(p, covered, timeouts, (m) => {
+            warnings.push(m);
+            console.warn(`   ⚠️ ${m}`);
+          });
+        });
+      }
       try {
         // Belt-and-braces: paint the outgoing document dark so that even a slow
         // demo compile holds on a dark frame rather than anything bright.
@@ -2295,17 +2315,6 @@ export class RecordingEngine {
                 mark(SERVER_ERROR_MARK, err.slice(0, 160));
               },
               holdMs: () => Math.max(2500, voiceHoldMs(SERVER_ERROR_MARK)),
-            });
-          });
-        }
-        // AUTORECORDER §2a: the covered pages, after this page's own result. The demo's console capture
-        // stops first: the docs site's own console errors are not the app's.
-        if (isFlowV2() && covered.length) {
-          armAlso(async (p) => {
-            console_?.stop();
-            await this.showAlsoPages(p, covered, timeouts, (m) => {
-              warnings.push(m);
-              console.warn(`   ⚠️ ${m}`);
             });
           });
         }
