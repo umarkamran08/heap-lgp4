@@ -1,57 +1,19 @@
 {
  "clip": "LGP-rn-10-SharedState",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, shared state page for LangGraph Python on React Native, the agent and app share state both ways, and I'm reporting a problem on this one."
+   "text": "This is the Shared State page, LangGraph Python on React Native, and there's an issue I wanted to report."
+  },
+  {
+   "at": "evidence",
+   "text": "The problem is this preferences middleware, uh, the page never shows the code for it."
   },
   {
    "at": "+",
-   "text": "There's a fair bit of code on this page, and, umm, some of what that code needs just isn't shown anywhere."
-  },
-  {
-   "at": "ide",
-   "text": "This is my project, umm, the agent and app code from the page, and the idea is I tell it something about myself and the notes card shows what the agent saved, but the agent side needs pieces the page never shows."
-  },
-  {
-   "at": "added",
-   "text": "All of this up top, the imports and the preferences type, wasn't on the page, I had to fill it in."
-  },
-  {
-   "at": "added",
-   "text": "The agent state class, preferences and notes, I added that too."
-  },
-  {
-   "at": "added",
-   "text": "This set notes tool, the page calls it but never shows it."
-  },
-  {
-   "at": "added",
-   "text": "And this preferences injector middleware, also missing from the page, so I wrote it from what the page describes."
-  },
-  {
-   "at": "versions",
-   "text": "And here are the versions it installed today."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
-  },
-  {
-   "at": "action#2",
-   "text": "Ok, I'm tapping into the chat box and telling it that I love hiking, so it has something to remember, then sending it."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, that's sent, give it a moment, the agent should answer and save a note."
-  },
-  {
-   "at": "result",
-   "text": "Ok, the agent answers and the note gets saved, but only because of the set notes tool and the middleware I wrote myself."
-  },
-  {
-   "at": "+",
-   "text": "Without those added parts the page doesn't run, so please add them to the docs."
+   "text": "So please add the missing code. Thank you."
   }
  ],
  "page": "shared-state"

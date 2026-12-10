@@ -141,8 +141,8 @@
     "level": 2,
     "evidence": [
      {
-      "text": "The runtime from the quickstart hosts a",
-      "caption": "Runtime hosts a BuiltInAgent, no LangGraph agent (FINDINGS.md #13)"
+      "text": "default: new BuiltInAgent({",
+      "caption": "The runtime file hosts a built-in agent, not LangGraph"
      }
     ]
    }
@@ -403,8 +403,8 @@
     "level": 2,
     "evidence": [
      {
-      "text": "To check it, ask the researcher agent to write a report.",
-      "caption": "No researcher agent on the page (FINDINGS.md #1)"
+      "text": "agentId: \"researcher\",",
+      "caption": "The page never gives the researcher agent"
      }
     ]
    }
@@ -446,7 +446,7 @@
     "evidence": [
      {
       "text": "middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()],",
-      "caption": "set_notes and PreferencesInjectorMiddleware never defined on the page or any linked page (FINDINGS.md #7)"
+      "caption": "PreferencesInjectorMiddleware and set_notes are never shown"
      }
     ]
    }
@@ -697,10 +697,10 @@
    "child": false,
    "docPath": "webmcp",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "❌",
    "findings": [],
    "notes": [
-    "Note: the page says WebMCP registration is a no-op on React Native."
+    "Note: page says it's not available on React Native (a no-op there)."
    ],
    "block": null,
    "links": [],
@@ -856,7 +856,7 @@
     "evidence": [
      {
       "text": "Publish them with your frontend's agent-context API",
-      "caption": "Frontend sent to Agent Config, web code only (FINDINGS.md #15)"
+      "caption": "Frontend sent to Agent Config, web code only"
      }
     ]
    }
@@ -898,7 +898,7 @@
     "evidence": [
      {
       "text": "All you need to do is subscribe to the agent state in your frontend:",
-      "caption": "Nothing follows the colon (FINDINGS.md #16)"
+      "caption": "Nothing follows the colon"
      }
     ]
    }
@@ -939,8 +939,8 @@
     "level": 2,
     "evidence": [
      {
-      "text": "merges frontend tools into the request and intercepts frontend tool calls on the way back",
-      "caption": "Undefined helpers, no agent wiring for React Native (FINDINGS.md #11)"
+      "text": "verdict = screen_input(str(latest.content))",
+      "caption": "screen_input is never defined, no React Native code"
      }
     ]
    }
@@ -981,8 +981,9 @@
     "level": 2,
     "evidence": [
      {
-      "text": "On the frontend, the delegation log is a reactive render of the",
-      "caption": "No React Native frontend for the log (FINDINGS.md #2)"
+      "text": "\"use client\";\nimport React from \"react\";",
+      "clickTab": "Code > delegation-log.tsx",
+      "caption": "The delegation log code is web React, no React Native version"
      }
     ]
    }

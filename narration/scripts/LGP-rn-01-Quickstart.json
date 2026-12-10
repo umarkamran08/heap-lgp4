@@ -1,57 +1,19 @@
 {
  "clip": "LGP-rn-01-Quickstart",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok, so this is the quickstart for LangGraph Python on React Native, and umm, there's a problem with it that's already been reported, I'll show it."
+   "text": "I'm on the React Native quickstart for LangGraph Python, and I wanted to report an issue."
   },
   {
-   "at": "ide",
-   "text": "Here's my app, the package file and the entry point are straight from the quickstart."
-  },
-  {
-   "at": "+",
-   "text": "Then the server file, and umm, that's the bit to watch, the runtime it sets up hosts CopilotKit's built-in agent."
+   "at": "evidence",
+   "text": "The problem is this runtime file, uh, it has the built-in agent in it, not a LangGraph one."
   },
   {
    "at": "+",
-   "text": "And the app and chat screen, uh, also copied from the page."
-  },
-  {
-   "at": "versions",
-   "text": "And these are the versions it installed today."
-  },
-  {
-   "at": "demo",
-   "text": "Alright, let's boot it up."
-  },
-  {
-   "at": "action",
-   "text": "So the app's open on the quickstart screen, umm, it's just the chat screen from the doc with a text box and a send button."
-  },
-  {
-   "at": "action#2",
-   "text": "I'm asking it for a quick hello, and, uh, on a LangGraph page that should come from a LangGraph agent."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, sent off."
-  },
-  {
-   "at": "waiting",
-   "text": "Hmm, give it a sec."
-  },
-  {
-   "at": "result",
-   "text": "So the chat does reply, it says hello, but the runtime is running the built-in agent, there's no LangGraph agent behind it at all."
-  },
-  {
-   "at": "+",
-   "text": "And, umm, the page never shows how to plug a LangGraph graph into that runtime, the only place that does it is the readables page."
-  },
-  {
-   "at": "+",
-   "text": "So that's the issue on this page, it's already been reported, please take a look."
+   "text": "So please add the LangGraph version. Thank you."
   }
  ],
  "page": "quickstart"

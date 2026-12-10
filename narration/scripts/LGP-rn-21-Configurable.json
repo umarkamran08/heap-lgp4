@@ -1,22 +1,20 @@
 {
  "clip": "LGP-rn-21-Configurable",
  "page": "configurable",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "So this one's the configurable page, LangGraph Python on React Native, and I'm flagging an issue."
+   "text": "I'm on the Configurable page, LangGraph Python on React Native, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "The page says to publish these settings from your frontend, but umm, it never shows any frontend code for it."
+   "text": "It says to publish these from the frontend, but, uh, the guide it links to only has web code."
   },
   {
    "at": "+",
-   "text": "You only get the Python side, so a reader has to write the whole app part themselves."
-  },
-  {
-   "at": "+",
-   "text": "That part's missing, please take a look."
+   "text": "So please add the React Native code. Thank you."
   }
  ]
 }

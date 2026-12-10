@@ -1,57 +1,19 @@
 {
  "clip": "LGP-rn-09-StateRendering",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "So this is the state rendering page, LangGraph Python on React Native, and umm, it doesn't behave like the page says."
+   "text": "I'm on the State Rendering page, LangGraph Python on React Native, and I'm reporting an issue."
+  },
+  {
+   "at": "evidence",
+   "text": "So this snippet needs a researcher agent, and, uh, the code for it isn't on the page."
   },
   {
    "at": "+",
-   "text": "It's been reported before, so, umm, I'm going through the page again to see if it's any better now."
-  },
-  {
-   "at": "ide",
-   "text": "Here's the project, the doc's code pasted in, the agent and the progress card. Now, the parts I had to add."
-  },
-  {
-   "at": "added",
-   "text": "This block up top, the imports and the preferences type, isn't on the page, I wrote it myself."
-  },
-  {
-   "at": "added",
-   "text": "Then the agent state class, with preferences and notes, also mine."
-  },
-  {
-   "at": "added",
-   "text": "Here's the set notes tool, the page uses it but never defines it."
-  },
-  {
-   "at": "added",
-   "text": "And the preferences middleware, same thing, the page never shows it, so I had to write the whole class myself."
-  },
-  {
-   "at": "versions",
-   "text": "And these are the package versions it installed today."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
-  },
-  {
-   "at": "action#2",
-   "text": "Alright, I'm tapping the chat box and asking for a short report on electric cars, then I'll hit send and see what the card does."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's sent. Hm, the agent's taking a sec to start on it, let's wait."
-  },
-  {
-   "at": "result",
-   "text": "Ok, something came back. Let's look at the chat and the progress card, and compare them with what the page promised."
-  },
-  {
-   "at": "+",
-   "text": "So that's how this page behaves today, please check it."
+   "text": "Please add that agent. Thank you."
   }
  ],
  "page": "state-rendering"
