@@ -816,7 +816,8 @@
       "caption": "Next.js frontend code (FINDINGS.md #10)"
      }
     ]
-   }
+   },
+   "sameAs": "readables-graph"
   },
   {
    "id": "configurable",

@@ -15,8 +15,12 @@
    "text": "There's no React Native version of that part anywhere on the page, so you can't build it as written."
   },
   {
+   "at": "also",
+   "text": "And the prebuilt agent option for readables has the exact same Next.js frontend, so, umm, same problem there."
+  },
+  {
    "at": "+",
-   "text": "So yeah, that needs looking at."
+   "text": "So yeah, both need looking at."
   }
  ]
 }
