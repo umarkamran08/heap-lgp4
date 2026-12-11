@@ -9,11 +9,11 @@
   },
   {
    "at": "evidence",
-   "text": "The problem is this runtime file, uh, it has the built-in agent in it, not a LangGraph one."
+   "text": "So this is where the runtime should register your LangGraph agent. But what's in here is, uh, the built-in agent that comes with CopilotKit."
   },
   {
    "at": "+",
-   "text": "So please add the LangGraph version. Thank you."
+   "text": "So the chat works, it's just not running your graph. Please add that part. Thank you."
   }
  ],
  "page": "quickstart"

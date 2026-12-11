@@ -10,7 +10,15 @@
   },
   {
    "at": "evidence",
-   "text": "It says to publish these from the frontend, but, uh, the guide it links to only has web code."
+   "text": "So these are UI preferences you want the model to see, like tone or response length."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And to publish those to the agent, it points you to this Agent Config guide."
+  },
+  {
+   "at": "+",
+   "text": "But the frontend code in that guide is, uh, all web React, so it won't run in React Native."
   },
   {
    "at": "+",

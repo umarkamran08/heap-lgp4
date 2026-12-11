@@ -1,0 +1,11 @@
+{
+ "text": "So the chat works, it's just not running your graph. Please add that part. Thank you.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.736,
+ "file": "ab1c8e024a9af6a7d4eabc4a125990da.mp3",
+ "clip": "LGP-rn-01-Quickstart",
+ "at": "+",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

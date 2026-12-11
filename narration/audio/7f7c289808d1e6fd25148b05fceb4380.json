@@ -1,0 +1,11 @@
+{
+ "text": "So this is where the runtime should register your LangGraph agent. But what's in here is, uh, the built-in agent that comes with CopilotKit.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 9.916,
+ "file": "7f7c289808d1e6fd25148b05fceb4380.mp3",
+ "clip": "LGP-rn-01-Quickstart",
+ "at": "evidence",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

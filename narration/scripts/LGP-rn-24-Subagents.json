@@ -10,11 +10,15 @@
   },
   {
    "at": "evidence",
-   "text": "If I open the code tab, the delegation log here is, uh, React code for the web, it's not React Native."
+   "text": "So the app's supposed to render a live log of what the supervisor delegates to each sub-agent."
+  },
+  {
+   "at": "evidence#2",
+   "text": "But the component for that is, uh, web React, with divs and Tailwind classes, so it won't run in React Native."
   },
   {
    "at": "+",
-   "text": "So please add the React Native version of it. Thank you."
+   "text": "So please add a React Native version. Thank you."
   }
  ]
 }

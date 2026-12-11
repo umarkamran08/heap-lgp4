@@ -142,7 +142,8 @@
     "evidence": [
      {
       "text": "default: new BuiltInAgent({",
-      "caption": "The runtime file hosts a built-in agent, not LangGraph"
+      "caption": "The runtime file hosts a built-in agent, not LangGraph",
+      "select": "default: new BuiltInAgent({"
      }
     ]
    }
@@ -445,8 +446,14 @@
     "level": 2,
     "evidence": [
      {
-      "text": "middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()],",
-      "caption": "PreferencesInjectorMiddleware and set_notes are never shown"
+      "text": "The user's preferences are supplied via shared state",
+      "select": "The user's preferences are supplied via shared state"
+     },
+     {
+      "text": "PreferencesInjectorMiddleware()",
+      "caption": "PreferencesInjectorMiddleware and set_notes are never shown",
+      "select": "PreferencesInjectorMiddleware",
+      "quickScroll": true
      }
     ]
    }
@@ -770,8 +777,13 @@
     "level": 2,
     "evidence": [
      {
-      "text": "only necessary if you are using Next.js with the App Router",
-      "caption": "Next.js frontend code (FINDINGS.md #10)"
+      "text": "The useAgentContext hook adds data as context to the agent.",
+      "select": "adds data as context to the agent"
+     },
+     {
+      "text": "import { useAgentContext } from \"@copilotkit/react-core/v2\";",
+      "select": "\"@copilotkit/react-core/v2\"",
+      "caption": "Imports from the web package, not React Native (FINDINGS.md #10)"
      }
     ]
    }
@@ -812,8 +824,9 @@
     "level": 2,
     "evidence": [
      {
-      "text": "only necessary if you are using Next.js with the App Router",
-      "caption": "Next.js frontend code (FINDINGS.md #10)"
+      "text": "import { useAgentContext } from \"@copilotkit/react-core/v2\";",
+      "caption": "Imports from the web package, not React Native (FINDINGS.md #10)",
+      "clickTab": "Prebuilt agent"
      }
     ]
    },
@@ -855,8 +868,13 @@
     "level": 2,
     "evidence": [
      {
-      "text": "Publish them with your frontend's agent-context API",
-      "caption": "Frontend sent to Agent Config, web code only"
+      "text": "UI preferences the model should see",
+      "select": "UI preferences the model should see"
+     },
+     {
+      "text": "Publish them with your frontend's agent-context API; see Agent Config",
+      "caption": "Frontend sent to Agent Config, web code only",
+      "select": "Publish them with your frontend's agent-context API; see Agent Config"
      }
     ]
    }
@@ -981,7 +999,12 @@
     "level": 2,
     "evidence": [
      {
-      "text": "\"use client\";\nimport React from \"react\";",
+      "text": "Decompose work across multiple specialized agents with a visible delegation log.",
+      "select": "a visible delegation log"
+     },
+     {
+      "text": "\"use client\";",
+      "select": "\"use client\";",
       "clickTab": "Code > delegation-log.tsx",
       "caption": "The delegation log code is web React, no React Native version"
      }
