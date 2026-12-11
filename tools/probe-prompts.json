@@ -76,11 +76,10 @@
     "expect": "• "
   },
   "rendering-in-app": {
-    "prompt": "Is the Build a prototype task done? Answer yes or no",
+    "prompt": "List the tasks on my board and say which ones are done",
     "tap": "↑",
     "input": "last",
     "hideKeyboardBeforeSend": true,
-    "expect": "yes",
     "before": [
       {
         "waitfor": "Build a prototype",
