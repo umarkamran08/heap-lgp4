@@ -2,6 +2,7 @@ import { type Page } from 'playwright';
 import { isFast } from './fast';
 import { glideClick } from './glide-click';
 import { mark } from './timeline';
+import { isLookB } from './look';
 import { voiceGate, voiceHasLine, voiceHoldMs } from './voice';
 
 /**
@@ -21,7 +22,8 @@ import { voiceGate, voiceHasLine, voiceHoldMs } from './voice';
  *  - failure terminal: shown after `result` and before Notepad under a `server-error` mark, only when a
  *    server printed an error (the page action calls `beforeNotepad`); otherwise skipped.
  *  - combined failure video (AUTORECORDER §2a): a main page whose video covers `sameAs` pages shows them in
- *    the doc step, after its own evidence (also on level 2), under `also` marks (core/also-pages.ts).
+ *    the doc step, after its own evidence (also on level 2), under `also` marks (core/also-pages.ts); a look-B
+ *    page with `docsAfterDemo` goes back to the docs for them once the demo is over.
  */
 export type FindingFlow = 'v2';
 
@@ -141,6 +143,8 @@ export function beforeNotepadRan(): boolean {
  */
 export async function beforeNotepad(page: Page): Promise<void> {
   if (!isFlowV2()) return;
+  // Look B (owner, 2026-12-11): the terminal shows only when the script talks about it.
+  if (isLookB() && !voiceHasLine(SERVER_ERROR_MARK)) return;
   if (beforeNote && !ran) {
     ran = true;
     try {
