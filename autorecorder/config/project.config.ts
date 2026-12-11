@@ -78,6 +78,9 @@ export interface ProjectConfig {
    * 405); compiling it is the whole point. Set to '' to skip.
    */
   runtimeWarmPath: string;
+
+  /** Look B: the demo opens as the Android emulator's window over VS Code, not in the browser (core/overlays/emulator-window.ts). */
+  demoWindow?: 'android-emulator';
 }
 
 export const PROJECT: ProjectConfig = {
@@ -105,6 +108,8 @@ export const PROJECT: ProjectConfig = {
 
   // Nothing to warm in a browser: the app talks to the runtime from the device.
   runtimeWarmPath: '',
+
+  demoWindow: 'android-emulator',
 };
 
 /** Absolute doc URL for a page's `docPath`. */

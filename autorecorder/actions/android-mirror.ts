@@ -40,8 +40,8 @@ async function screenrecordLoop(): Promise<boolean> {
   let size = '';
   while (!stopped) {
     if (!active()) { await wait(200); continue; }
-    // Half resolution, multiple of 16 (encoder-friendly); read once.
-    if (!size) { try { const { w, h } = screenSize(); size = `${Math.round(w / 2 / 16) * 16}x${Math.round(h / 2 / 16) * 16}`; } catch {} }
+    // Half resolution (a small screen, like CI's 320x640: full), multiple of 16 (encoder-friendly); read once.
+    if (!size) { try { const { w, h } = screenSize(); const k = w > 720 ? 2 : 1; size = `${Math.round(w / k / 16) * 16}x${Math.round(h / k / 16) * 16}`; } catch {} }
     // One still first: screenrecord sends nothing until the screen changes.
     try { const b = await adbAsync('exec-out', 'screencap', '-p'); if (b.length > 1000) latest = { buf: b, type: 'image/png', at: Date.now() }; } catch {}
     const started = Date.now();

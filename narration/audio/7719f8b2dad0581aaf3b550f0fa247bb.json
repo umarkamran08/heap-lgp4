@@ -1,0 +1,11 @@
+{
+ "text": "This middleware's what injects them. But, uh, the page never defines it, so the agent won't even start.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 8.316,
+ "file": "7719f8b2dad0581aaf3b550f0fa247bb.mp3",
+ "clip": "LGP-rn-10-SharedState",
+ "at": "evidence#2",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

@@ -9,11 +9,15 @@
   },
   {
    "at": "evidence",
-   "text": "The problem is this preferences middleware, uh, the page never shows the code for it."
+   "text": "So the user's preferences live in shared state, and they get injected as a system message on every turn."
+  },
+  {
+   "at": "evidence#2",
+   "text": "This middleware's what injects them. But, uh, the page never defines it, so the agent won't even start."
   },
   {
    "at": "+",
-   "text": "So please add the missing code. Thank you."
+   "text": "So please add that code. Thank you."
   }
  ],
  "page": "shared-state"

@@ -76,10 +76,11 @@
     "expect": "• "
   },
   "rendering-in-app": {
-    "prompt": "List the tasks on my board and say which ones are done",
+    "prompt": "Is the Build a prototype task done? Answer yes or no",
     "tap": "↑",
     "input": "last",
     "hideKeyboardBeforeSend": true,
+    "expect": "yes",
     "before": [
       {
         "waitfor": "Build a prototype",
@@ -88,8 +89,12 @@
       {
         "wait": 3
       },
-      { "tap": "Build a prototype" },
-      { "wait": 8 },
+      {
+        "tapStrike": "Build a prototype"
+      },
+      {
+        "wait": 2
+      },
       {
         "tap": "Ask the assistant"
       },
@@ -114,11 +119,6 @@
       {
         "dragUp": "Chat"
       }
-    ],
-    "then": [
-      { "wait": 8 },
-      { "swipe": [0.5, 0.15, 0.5, 0.95] },
-      { "wait": 10 }
     ]
   },
   "state-streaming": {

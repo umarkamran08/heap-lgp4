@@ -1,26 +1,28 @@
 {
  "clip": "LGP-rn-19-ReadablesCustomGraph",
  "page": "readables-graph",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the readables page, the custom graph option, LangGraph Python on React Native, and there's a problem with it."
+   "text": "I'm on the Agent App Context page, LangGraph Python on React Native, and I wanted to report a problem."
   },
   {
    "at": "evidence",
-   "text": "So, umm, the frontend code here is for a Next.js web app, not React Native."
+   "text": "So use agent context's supposed to share your app's data with the agent, like the user's colleagues here."
   },
   {
-   "at": "+",
-   "text": "There's no React Native version of that part anywhere on the page, so you can't build it as written."
+   "at": "evidence#2",
+   "text": "But it's imported from react core, and that's, uh, the web package. The React Native import isn't on the page."
   },
   {
    "at": "also",
-   "text": "The prebuilt agent option uses this same Next.js code, so, umm, it's got the same issue."
+   "text": "And the prebuilt agent option has that same import."
   },
   {
    "at": "+",
-   "text": "So yeah, both need looking at."
+   "text": "So please add the React Native code for both. Thank you."
   }
  ]
 }

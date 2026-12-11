@@ -186,7 +186,7 @@ export const PAGES = definePages([
     prompt: "Send an email to alex@example.com saying the launch moved to Friday.",
   },
   {
-    id: 'readables-graph', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Readables (custom graph)", videoName: 'ReadablesCustomGraph',
+    id: 'readables-graph', look: 'b', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Readables (custom graph)", videoName: 'ReadablesCustomGraph',
     shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
     docPath: 'agent-app-context', route: '?page=readables-graph',
     ideFile: 'MyCopilotApp/pages/readables-graph/src/YourComponent.tsx', startLine: 1, endLine: 23,

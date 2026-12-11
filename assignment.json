@@ -125,9 +125,9 @@
     {
      "text": null,
      "clip": "LGP-rn-01-Quickstart",
-     "loom": "https://www.loom.com/share/475dd8a9946744c4ac381cc7f8b2d7fb",
+     "loom": "https://www.loom.com/share/a5ecea35fc55489987a4b7118d6e3262",
      "narration": "narration/scripts/LGP-rn-01-Quickstart.json",
-     "filmed": "2026-12-09"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -142,7 +142,8 @@
     "evidence": [
      {
       "text": "default: new BuiltInAgent({",
-      "caption": "The runtime file hosts a built-in agent, not LangGraph"
+      "caption": "The runtime file hosts a built-in agent, not LangGraph",
+      "select": "default: new BuiltInAgent({"
      }
     ]
    }
@@ -387,9 +388,9 @@
     {
      "text": null,
      "clip": "LGP-rn-09-StateRendering",
-     "loom": "https://www.loom.com/share/b8bfe4e2b27b47429c4172c3c7d77e6b",
+     "loom": "https://www.loom.com/share/564c00bbbd5b4e7685bac2880f80db28",
      "narration": "narration/scripts/LGP-rn-09-StateRendering.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -429,9 +430,9 @@
     {
      "text": null,
      "clip": "LGP-rn-10-SharedState",
-     "loom": "https://www.loom.com/share/8264d8cd6aad4f16bfb5f5c993f45663",
+     "loom": "https://www.loom.com/share/b249cc449a364ab0bab7a408ed0bab65",
      "narration": "narration/scripts/LGP-rn-10-SharedState.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -445,8 +446,14 @@
     "level": 2,
     "evidence": [
      {
-      "text": "middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()],",
-      "caption": "PreferencesInjectorMiddleware and set_notes are never shown"
+      "text": "The user's preferences are supplied via shared state",
+      "select": "The user's preferences are supplied via shared state"
+     },
+     {
+      "text": "PreferencesInjectorMiddleware()",
+      "caption": "PreferencesInjectorMiddleware and set_notes are never shown",
+      "select": "PreferencesInjectorMiddleware",
+      "quickScroll": true
      }
     ]
    }
@@ -754,9 +761,9 @@
     {
      "text": null,
      "clip": "LGP-rn-19-ReadablesCustomGraph",
-     "loom": "https://www.loom.com/share/4fd83d3048d84e7a8a9ee70606c180b6",
+     "loom": "https://www.loom.com/share/321acb946c504d2296eba8757794b9c9",
      "narration": "narration/scripts/LGP-rn-19-ReadablesCustomGraph.json",
-     "filmed": "2026-12-09"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -770,8 +777,13 @@
     "level": 2,
     "evidence": [
      {
-      "text": "only necessary if you are using Next.js with the App Router",
-      "caption": "Next.js frontend code (FINDINGS.md #10)"
+      "text": "The useAgentContext hook adds data as context to the agent.",
+      "select": "adds data as context to the agent"
+     },
+     {
+      "text": "import { useAgentContext } from \"@copilotkit/react-core/v2\";",
+      "select": "\"@copilotkit/react-core/v2\"",
+      "caption": "Imports from the web package, not React Native (FINDINGS.md #10)"
      }
     ]
    }
@@ -812,8 +824,9 @@
     "level": 2,
     "evidence": [
      {
-      "text": "only necessary if you are using Next.js with the App Router",
-      "caption": "Next.js frontend code (FINDINGS.md #10)"
+      "text": "import { useAgentContext } from \"@copilotkit/react-core/v2\";",
+      "caption": "Imports from the web package, not React Native (FINDINGS.md #10)",
+      "clickTab": "Prebuilt agent"
      }
     ]
    },
@@ -839,9 +852,9 @@
     {
      "text": null,
      "clip": "LGP-rn-21-Configurable",
-     "loom": "https://www.loom.com/share/e9fa4b24be3a4320b2adf870f17d0b5a",
+     "loom": "https://www.loom.com/share/b60ef2e27875462e8da7fe77d84caef0",
      "narration": "narration/scripts/LGP-rn-21-Configurable.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -855,8 +868,13 @@
     "level": 2,
     "evidence": [
      {
-      "text": "Publish them with your frontend's agent-context API",
-      "caption": "Frontend sent to Agent Config, web code only"
+      "text": "UI preferences the model should see",
+      "select": "UI preferences the model should see"
+     },
+     {
+      "text": "Publish them with your frontend's agent-context API; see Agent Config",
+      "caption": "Frontend sent to Agent Config, web code only",
+      "select": "Publish them with your frontend's agent-context API; see Agent Config"
      }
     ]
    }
@@ -881,9 +899,9 @@
     {
      "text": null,
      "clip": "LGP-rn-22-Subgraphs",
-     "loom": "https://www.loom.com/share/c8b84893190a47e88fab2e2ad1442d59",
+     "loom": "https://www.loom.com/share/f39ada96987d49ccb046c061d9ce3a70",
      "narration": "narration/scripts/LGP-rn-22-Subgraphs.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -923,9 +941,9 @@
     {
      "text": null,
      "clip": "LGP-rn-23-Guardrails",
-     "loom": "https://www.loom.com/share/4ec3f563fbb740eca092de6780ce8ec9",
+     "loom": "https://www.loom.com/share/11604a4376a748618176aa56afcdbad6",
      "narration": "narration/scripts/LGP-rn-23-Guardrails.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -965,9 +983,9 @@
     {
      "text": null,
      "clip": "LGP-rn-24-Subagents",
-     "loom": "https://www.loom.com/share/3e87a2220303417496ad7748e62d0a19",
+     "loom": "https://www.loom.com/share/7c7d66024e5c4dd683e0296acbc9b95c",
      "narration": "narration/scripts/LGP-rn-24-Subagents.json",
-     "filmed": "2026-12-10"
+     "filmed": "2026-12-11"
     }
    ],
    "review": {
@@ -981,7 +999,12 @@
     "level": 2,
     "evidence": [
      {
-      "text": "\"use client\";\nimport React from \"react\";",
+      "text": "Decompose work across multiple specialized agents with a visible delegation log.",
+      "select": "a visible delegation log"
+     },
+     {
+      "text": "\"use client\";",
+      "select": "\"use client\";",
       "clickTab": "Code > delegation-log.tsx",
       "caption": "The delegation log code is web React, no React Native version"
      }
