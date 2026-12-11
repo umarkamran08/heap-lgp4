@@ -17,6 +17,7 @@ export function TaskBoard() {
   // No agentId means the "default" agent. Pass { agentId } to target another.
   const { agent, isReady } = useAgent();
   const state = (agent.state ?? {}) as Partial<BoardState>;
+  console.log("[probe] render ready=" + isReady + " state=" + JSON.stringify(agent.state)); // HARNESS: probe log
 
   useEffect(() => {
     if (!isReady) return;
@@ -32,6 +33,7 @@ export function TaskBoard() {
   }, [agent, isReady, state.title, state.items]);
 
   const toggleItem = (id: string) => {
+    console.log("[probe] tap " + id); // HARNESS: probe log
     agent.setState({
       ...agent.state,
       items: (state.items ?? []).map((item) =>
@@ -49,7 +51,7 @@ export function TaskBoard() {
         renderItem={({ item }) => (
           <Pressable onPress={() => toggleItem(item.id)} style={{ paddingVertical: 8 }}>
             <Text style={{ textDecorationLine: item.done ? "line-through" : "none" }}>
-              {item.label}
+              {item.label}{(console.log("[probe] row " + item.id + " done=" + item.done), null)}
             </Text>
           </Pressable>
         )}

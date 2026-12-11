@@ -76,7 +76,7 @@
     "expect": "• "
   },
   "rendering-in-app": {
-    "prompt": "List the tasks on my board and say which ones are done",
+    "prompt": "Add a task called Write the launch post",
     "tap": "↑",
     "input": "last",
     "hideKeyboardBeforeSend": true,
@@ -88,8 +88,9 @@
       {
         "wait": 3
       },
-      { "tap": "Build a prototype" },
-      { "wait": 8 },
+      {
+        "tap": "Build a prototype" }, { "wait": 8
+      },
       {
         "tap": "Ask the assistant"
       },
@@ -114,12 +115,7 @@
       {
         "dragUp": "Chat"
       }
-    ],
-    "then": [
-      { "wait": 8 },
-      { "swipe": [0.5, 0.15, 0.5, 0.95] },
-      { "wait": 10 }
-    ]
+    ], "then": [ { "wait": 8 }, { "swipe": [0.5, 0.15, 0.5, 0.95] }, { "wait": 10 } ]
   },
   "state-streaming": {
     "prompt": "Write a short poem about the sea",
