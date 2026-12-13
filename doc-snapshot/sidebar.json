@@ -1,6 +1,6 @@
 {
  "root": "react-native/langgraph-python",
- "savedAt": "2026-12-09",
+ "savedAt": "2026-12-13",
  "pages": [
   {
    "url": "/react-native/langgraph-python",
@@ -28,11 +28,6 @@
    "group": "Generative UI"
   },
   {
-   "url": "/react-native/langgraph-python/webmcp",
-   "name": "WebMCP",
-   "group": "Interactivity > Human-in-the-loop"
-  },
-  {
    "url": "/react-native/langgraph-python/multi-agent/subagents",
    "name": "Sub-agents",
    "group": "Agent capabilities > LangChain (Python)"
@@ -53,11 +48,6 @@
    "group": "Basics > Chat"
   },
   {
-   "url": "/react-native/langgraph-python/multimodal-attachments",
-   "name": "Multimodal Attachments",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
    "url": "/react-native/langgraph-python/custom-look-and-feel/markdown",
    "name": "Markdown Rendering",
    "group": "Basics > Custom Look and Feel"
@@ -66,6 +56,26 @@
    "url": "/react-native/langgraph-python/custom-look-and-feel/headless-ui",
    "name": "Headless UI",
    "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/react-native/langgraph-python/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/react-native/langgraph-python/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/react-native/langgraph-python/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/react-native/langgraph-python/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
   },
   {
    "url": "/react-native/langgraph-python/shared-state",
@@ -86,21 +96,6 @@
    "url": "/react-native/langgraph-python/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
-  },
-  {
-   "url": "/react-native/langgraph-python/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/react-native/langgraph-python/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/react-native/langgraph-python/generative-ui/state-rendering",
-   "name": "State Rendering",
-   "group": "Generative UI > Controlled"
   },
   {
    "url": "/react-native/langgraph-python/human-in-the-loop",
@@ -201,11 +196,6 @@
    "url": "/react-native/langgraph-python/runtime-server-adapter",
    "name": "Deploy to any runtime",
    "group": "Backend > Runtime"
-  },
-  {
-   "url": "/react-native/langgraph-python/inspector",
-   "name": "Inspector",
-   "group": "Backend > Debugging"
   },
   {
    "url": "/react-native/langgraph-python/vs-code-extension",

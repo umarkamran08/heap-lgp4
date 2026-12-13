@@ -27,11 +27,6 @@
    "group": "Generative UI"
   },
   {
-   "url": "/react-native/langgraph-python/webmcp",
-   "name": "WebMCP",
-   "group": "Interactivity > Human-in-the-loop"
-  },
-  {
    "url": "/react-native/langgraph-python/multi-agent/subagents",
    "name": "Sub-agents",
    "group": "Agent capabilities > LangChain (Python)"
@@ -157,16 +152,6 @@
    "group": "Agent capabilities > AG-UI Streams"
   },
   {
-   "url": "/react-native/langgraph-python/inspector",
-   "name": "Inspector",
-   "group": "Backend > Debugging"
-  },
-  {
-   "url": "/react-native/langgraph-python/vs-code-extension",
-   "name": "VS Code Extension",
-   "group": "Backend > Debugging"
-  },
-  {
    "url": "/react-native/langgraph-python/backend/copilot-runtime",
    "name": "Copilot Runtime",
    "group": "Backend > Runtime"
@@ -210,6 +195,11 @@
    "url": "/react-native/langgraph-python/runtime-server-adapter",
    "name": "Deploy to any runtime",
    "group": "Backend > Runtime"
+  },
+  {
+   "url": "/react-native/langgraph-python/vs-code-extension",
+   "name": "VS Code Extension",
+   "group": "Backend > Debugging"
   }
  ]
 }

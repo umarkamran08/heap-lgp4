@@ -4,8 +4,7 @@
   "/react-native/langgraph-python": [
    "/react-native/langgraph-python/backend/copilot-runtime",
    "/react-native/langgraph-python/build-with-agents",
-   "/react-native/langgraph-python/cli",
-   "/react-native/langgraph-python/inspector"
+   "/react-native/langgraph-python/cli"
   ],
   "/react-native/langgraph-python/frontend-tools": [
    "/react-native/langgraph-python/generative-ui/tool-based",
@@ -19,9 +18,6 @@
    "/react-native/langgraph-python/generative-ui/tool-based",
    "/react-native/langgraph-python/generative-ui/tool-rendering",
    "/react-native/langgraph-python/human-in-the-loop"
-  ],
-  "/react-native/langgraph-python/webmcp": [
-   "/react-native/langgraph-python/frontend-tools"
   ],
   "/react-native/langgraph-python/multi-agent/subagents": [
    "/react-native/langgraph-python/shared-state",
@@ -112,31 +108,14 @@
    "/react-native/langgraph-python/configurable",
    "/react-native/langgraph-python/human-in-the-loop"
   ],
-  "/react-native/langgraph-python/inspector": [
-   "/react-native/langgraph-python/AG-UI-Streams",
-   "/react-native/langgraph-python/agent-config",
-   "/react-native/langgraph-python/agentic-protocols/ag-ui",
-   "/react-native/langgraph-python/backend/copilot-runtime",
-   "/react-native/langgraph-python/backend/runtime-endpoints",
-   "/react-native/langgraph-python/frontend-tools",
-   "/react-native/langgraph-python/intelligence/learned-skills",
-   "/react-native/langgraph-python/intelligence/overview",
-   "/react-native/langgraph-python/intelligence/quickstart",
-   "/react-native/langgraph-python/learning",
-   "/react-native/langgraph-python/quickstart",
-   "/react-native/langgraph-python/shared-state",
-   "/react-native/langgraph-python/shared-state/agent-readonly",
-   "/react-native/langgraph-python/troubleshooting/debug-mode",
-   "/react-native/langgraph-python/vs-code-extension"
+  "/react-native/langgraph-python/runtime-server-adapter": [
+   "/react-native/langgraph-python/intelligence/quickstart"
   ],
   "/react-native/langgraph-python/vs-code-extension": [
    "/react-native/langgraph-python/troubleshooting/event-inspector"
   ],
-  "/react-native/langgraph-python/runtime-server-adapter": [
-   "/react-native/langgraph-python/intelligence/quickstart"
-  ],
-  "/react-native/langgraph-python/community-frameworks": [],
   "/react-native/langgraph-python/telemetry": [],
+  "/react-native/langgraph-python/community-frameworks": [],
   "/react-native/langgraph-python/build-with-agents": []
  }
 }

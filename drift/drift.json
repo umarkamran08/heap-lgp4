@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T07:33:07.111Z",
+  "checkedAt": "2026-12-13T18:21:46.300Z",
   "root": "react-native/langgraph-python",
   "state": "drift",
   "unknown": [],
@@ -121,13 +121,7 @@
       "url": "https://docs.copilotkit.ai/react-native/langgraph-python/inspector",
       "tracked": true,
       "active": false,
-      "state": "changed",
-      "kinds": [
-        "prose"
-      ],
-      "severity": "LOW",
-      "added": 11,
-      "removed": 6
+      "state": "gone"
     },
     {
       "docPath": "multi-agent/subagents",
@@ -223,15 +217,8 @@
       "docPath": "webmcp",
       "url": "https://docs.copilotkit.ai/react-native/langgraph-python/webmcp",
       "tracked": true,
-      "active": true,
-      "state": "changed",
-      "kinds": [
-        "code",
-        "structure"
-      ],
-      "severity": "HIGH",
-      "added": 111,
-      "removed": 117
+      "active": false,
+      "state": "gone"
     }
   ],
   "sidebar": {
@@ -239,19 +226,21 @@
     "removed": [],
     "renamed": []
   },
-  "reach": [],
-  "newPages": [],
-  "deadLinks": [],
-  "held": [
+  "reach": [
     {
       "docPath": "webmcp",
-      "ids": [],
-      "reasons": [
-        "HIGH code, structure (+111 / -117)"
-      ],
-      "labels": [
-        "WebMCP"
-      ]
+      "from": "none",
+      "to": "gone",
+      "active": false
+    },
+    {
+      "docPath": "inspector",
+      "from": "none",
+      "to": "gone",
+      "active": false
     }
-  ]
+  ],
+  "newPages": [],
+  "deadLinks": [],
+  "held": []
 }

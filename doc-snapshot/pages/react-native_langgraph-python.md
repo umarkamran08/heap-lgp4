@@ -1384,7 +1384,7 @@ So read the records your app actually holds, and confirm the answer names those 
 ## Known limitations [#known-limitations]
 
 - **Markdown in a custom UI**: the rendered chat on `@copilotkit/react-native/components` renders markdown for you (via `CopilotMarkdown`, backed by `react-native-streamdown`). If you build your own UI, a plain `Text` shows markdown as-is. Reuse `CopilotMarkdown` or bring your own renderer.
-- **Inspector**: the [Inspector](/react-native/langgraph-python/inspector#where-inspector-runs) is a browser overlay that mounts a custom element into the DOM, so it has no React Native surface and `@copilotkit/react-native` does not ship it. The three checks under [Proving it works](#proving-it-works) cover what it would have shown you.
+- **Inspector**: the [Inspector](/inspector#where-inspector-runs) is a browser overlay that mounts a custom element into the DOM, so it has no React Native surface and `@copilotkit/react-native` does not ship it. The three checks under [Proving it works](#proving-it-works) cover what it would have shown you.
 - **Voice**: `@copilotkit/voice` has not been adapted for React Native; wire your own STT as above.
 - **Cloud provider props**: `publicApiKey` / `licenseToken` are not supported on the React Native provider; connect via `runtimeUrl`.
 - **Generative UI**: experimental, tool transport only, with no standard catalog and no `theme`. The prebuilt `CopilotChat` does not draw surfaces yet. See [Generative UI with your own components](#generative-ui-with-your-own-components).

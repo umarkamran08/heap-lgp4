@@ -5,7 +5,7 @@
  * on the emulator (copilotqa://page/<id>) and the demo window (actions/android-mirror.ts) shows it.
  * Prompts, send labels and extra steps come from tools/probe-prompts.json at take time.
  * Readables (agent-app-context) has two options on one page (Custom graph / Prebuilt agent): one screen each.
- * Not registered (no screen): WebMCP (a no-op on React Native, says the page). Subgraphs is a doc-only clip (no code on the page).
+ * WebMCP was never registered (a no-op on React Native, said the page); its page is gone since 2026-12-13. Subgraphs is a doc-only clip (no code on the page).
  */
 import { definePages } from '../core/types';
 

@@ -1,6 +1,6 @@
 {
  "root": "react-native/langgraph-python",
- "savedAt": "2026-12-09",
+ "savedAt": "2026-12-13",
  "pages": {
   "/react-native/langgraph-python/multi-agent/subagents": [
    "/react-native/langgraph-python/shared-state",
@@ -26,8 +26,7 @@
   "/react-native/langgraph-python": [
    "/react-native/langgraph-python/backend/copilot-runtime",
    "/react-native/langgraph-python/build-with-agents",
-   "/react-native/langgraph-python/cli",
-   "/react-native/langgraph-python/inspector"
+   "/react-native/langgraph-python/cli"
   ],
   "/react-native/langgraph-python/community-frameworks": [],
   "/react-native/langgraph-python/telemetry": [],
@@ -151,8 +150,7 @@
   "/react-native/langgraph-python/quickstart": [
    "/react-native/langgraph-python/backend/copilot-runtime",
    "/react-native/langgraph-python/build-with-agents",
-   "/react-native/langgraph-python/cli",
-   "/react-native/langgraph-python/inspector"
+   "/react-native/langgraph-python/cli"
   ]
  }
 }

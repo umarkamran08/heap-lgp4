@@ -37,6 +37,15 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-12-01 (generative-ui)
 
+## 2026-12-13 (nav)
+
+- sidebar: added none; removed /react-native/langgraph-python/webmcp, /react-native/langgraph-python/inspector
+
+## 2026-12-13 (root, quickstart)
+
+- quickstart: LOW prose (+1 / -1)
+- (root): LOW prose (+1 / -1)
+
 ## 2026-12-09 (webmcp, inspector)
 
 - webmcp: HIGH code, structure (+111 / -117)
