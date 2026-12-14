@@ -303,18 +303,30 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext, pa
     // screen after each tap; the state is read before every retry so a late toggle is never undone.
     // HARNESS (recorder): runs 48035702277 / 48046840022 (2026-12-08, v2): a retry tap took the next `click` line
     // (click#2) and left the chat-sheet wait silent. v2: only the first tap is voiced and marked; retries tap silently.
+    // HARNESS (recorder): run 49157484586 (2026-12-14, rendering-in-app, the shard's first take right after the app's
+    // cold start): three taps at (160,97) left the board unchanged, while heap-dpg4 run 49157480476 (same TaskBoard.tsx,
+    // same @copilotkit/react-native 1.92.1, same tap point) struck the task through on its first tap. When all taps
+    // fail, the page is reopened once (fresh app) and tapped again, silently; a page that can't toggle still fails.
     let ok = false;
-    for (let k = 0; k < 3 && !ok; k++) {
-      const n = await waitForText(step.tapStrike, step.timeout ?? 10);
-      if (!n) break;
-      if (k > 0 && isStruckThrough(n.bounds)) { ok = true; break; }
-      const d = deviceSize(dump().nodes);
-      if (k > 0 && isFlowV2()) { tapXY(...center(n)); log('tap', `${step.tapStrike} (retry ${k}, unvoiced)`); }
-      else await tapNode(page, n, step.tapStrike, d.w, d.h);
-      await sleep(2500);
-      const after = findText(dump().nodes, step.tapStrike);
-      ok = !!after && isStruckThrough(after.bounds) === true;
-      log('strike-through check', `${step.tapStrike}: ${ok ? 'struck through' : 'not struck through'} (try ${k + 1})`);
+    for (let round = 0; round < (pageId ? 2 : 1) && !ok; round++) {
+      if (round) {
+        log('board unchanged after 3 taps', `reopen ${pageId} and tap again`);
+        sh('input keyevent 3'); await sleep(1000); openDeepLink(pageId);
+        if (!(await waitForText(step.tapStrike, 90))) break;
+        await sleep(5000);
+      }
+      for (let k = 0; k < 3 && !ok; k++) {
+        const n = await waitForText(step.tapStrike, step.timeout ?? 10);
+        if (!n) break;
+        if ((round || k > 0) && isStruckThrough(n.bounds)) { ok = true; break; }
+        const d = deviceSize(dump().nodes);
+        if ((round || k > 0) && (round || isFlowV2())) { tapXY(...center(n)); log('tap', `${step.tapStrike} (retry ${round * 3 + k}, unvoiced)`); }
+        else await tapNode(page, n, step.tapStrike, d.w, d.h);
+        await sleep(2500);
+        const after = findText(dump().nodes, step.tapStrike);
+        ok = !!after && isStruckThrough(after.bounds) === true;
+        log('strike-through check', `${step.tapStrike}: ${ok ? 'struck through' : 'not struck through'} (round ${round + 1}, try ${k + 1})`);
+      }
     }
     if (!ok) ctx.fail(`Harness: the tap on "${step.tapStrike}" never showed it struck through (the page's toggle didn't register); retake`);
   }
@@ -355,7 +367,8 @@ async function attachFile(page: Page | null, a: NonNullable<ThenStep['attach']>,
     if (!(await waitForText(a.pick, 20))) {
       log(`picker ${i + 1}: no "${a.pick}"`, texts(dump().nodes).slice(0, 20).join(' | '));
       ctx.warn(`"${a.pick}" never showed in the picker`);
-      sh('input keyevent 4'); await sleep(1500); // close the picker (Back on the page itself is harmless)
+      // close the picker; when it never opened (the page's own Attach still on screen), Back would leave the app
+      if (!findText(dump().nodes, a.open)) { sh('input keyevent 4'); await sleep(1500); }
       continue;
     }
     await runStep(page, { tap: a.pick }, ctx);
