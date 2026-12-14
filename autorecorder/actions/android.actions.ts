@@ -45,6 +45,8 @@ type ThenStep = {
   /** tap a list item whose tap toggles a strike-through (a done task), then check the screen shows it struck
    *  through; retried twice, then the take fails as harness trouble (the page's tap never registered) */ tapStrike?: string;
   /** drag a bottom sheet up by the node with this text (its header), so the sheet's content is on screen */ dragUp?: string;
+  /** HARNESS: tap `open`, pick `pick` in the system picker, wait up to `settle` s for the chip; no chip -> reopen the page and pick again (`retries`) */
+  attach?: { open: string; pick: string; retries?: number; settle?: number };
 };
 export type PromptCfg = {
   prompt?: string; tap?: string; settle?: number; timeout?: number; noInput?: boolean; then?: ThenStep[];
@@ -65,6 +67,25 @@ export type PromptCfg = {
 const DEV_OVERLAY = /^(!|\d{1,3}|!, Open debugger to view warnings\.?|Open debugger to view warnings\.?|Dismiss|Fast Refresh disconnected.*)$/i;
 export function replyTexts(nodes: UiNode[]): string[] {
   return texts(nodes.filter((n) => !n.cls.endsWith('EditText'))).filter((t) => !DEV_OVERLAY.test(t.trim()));
+}
+
+/** HARNESS (recorder): an attachment chip in the composer row: "Uploading...", a file name, or an image just above the text field. */
+function attachmentShown(nodes: UiNode[], pick: string): boolean {
+  const input = nodes.find((n) => n.cls.endsWith('EditText'));
+  if (!input) return false;
+  const top = input.bounds[1], band = Math.max(80, Math.round(deviceSize(nodes).h * 0.15));
+  return nodes.some((n) => {
+    const above = n.bounds[3] <= top + 4 && n.bounds[3] >= top - band && n.bounds[2] > n.bounds[0];
+    if (!above) return false;
+    const t = (n.text || n.desc).trim();
+    return /image/i.test(n.cls) || t === 'Uploading...' || (!!t && t.toLowerCase() === pick.toLowerCase());
+  });
+}
+/** Compact dump of the lower part of the screen (class, bounds, text), for the take's log. */
+function bottomNodes(nodes: UiNode[]): string[] {
+  const h = deviceSize(nodes).h;
+  return nodes.filter((n) => n.bounds[1] >= h * 0.6 && n.bounds[2] > n.bounds[0])
+    .map((n) => `${n.cls.split('.').pop()}[${n.bounds.join(',')}]${n.text || n.desc ? ` "${(n.text || n.desc).slice(0, 40)}"` : ''}`).slice(0, 30);
 }
 
 /**
@@ -248,7 +269,8 @@ async function tapNode(page: Page | null, node: UiNode, what: string, devW: numb
   log('tap', `${what} (${x},${y})`);
 }
 
-async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext): Promise<void> {
+async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext, pageId = ''): Promise<void> {
+  if (step.attach) await attachFile(page, step.attach, ctx, pageId);
   if (step.waitfor) {
     const n = await waitForText(step.waitfor, step.timeout ?? 60);
     log('waitfor', `${step.waitfor}: ${n ? 'ok' : 'timeout'}`);
@@ -256,7 +278,14 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext): P
   }
   if (step.tap) {
     const n = await waitForText(step.tap, step.timeout ?? 10);
-    if (n) { const d = deviceSize(dump().nodes); await tapNode(page, n, step.tap, d.w, d.h); }
+    if (n) {
+      // HARNESS (recorder): the Attach button can sit under the LogBox toast's container, which swallows the tap
+      // (heap-ntg4 run 49157463566 and heap-asp4 run 48270669438: the picker never opened); tap the strip of the
+      // button the container doesn't cover, as for Send.
+      const nodes = dump().nodes, d = deviceSize(nodes), clear = tapPointClearOfLogBox(nodes, n);
+      if (clear) log(`LogBox toast container over "${step.tap}"`, `tap outside it at ${clear.at.join(',')} (box ${clear.box.join(',')})`);
+      await tapNode(page, n, step.tap, d.w, d.h, clear?.at);
+    }
     else ctx.warn(`No "${step.tap}" on screen to tap`);
     await sleep(1500);
   }
@@ -306,6 +335,40 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext): P
   if (step.wait) await sleep(step.wait * 1000);
 }
 
+/**
+ * HARNESS (recorder): the Attach -> system picker -> chip round trip, ported from heap-asp4. Run 49157484586
+ * (2026-12-14, Multimodal): the picker opened without the photo (only ui.xml and warm.xml) and the take sat on it
+ * for 3 minutes. The chip is checked before going on; without one the page is reopened (fresh app, Metro
+ * reconnects) and the pick is done once more. When the photo never shows in the picker, Back closes the picker.
+ * The lower screen is logged after every pick so the next run shows what was there.
+ */
+async function attachFile(page: Page | null, a: NonNullable<ThenStep['attach']>, ctx: ActionContext, pageId: string): Promise<void> {
+  const tries = 1 + (a.retries ?? 1);
+  for (let i = 0; i < tries; i++) {
+    if (i) {
+      log('no attachment chip after the pick', `reopen page, pick again (${i}/${tries - 1})`);
+      if (pageId) { sh('input keyevent 3'); await sleep(1000); openDeepLink(pageId); }
+      if (!(await waitForText(a.open, 90))) { ctx.warn(`No "${a.open}" after reopening the page`); return; }
+      await sleep(3000);
+    }
+    await runStep(page, { tap: a.open }, ctx);
+    if (!(await waitForText(a.pick, 20))) {
+      log(`picker ${i + 1}: no "${a.pick}"`, texts(dump().nodes).slice(0, 20).join(' | '));
+      ctx.warn(`"${a.pick}" never showed in the picker`);
+      sh('input keyevent 4'); await sleep(1500); // close the picker (Back on the page itself is harmless)
+      continue;
+    }
+    await runStep(page, { tap: a.pick }, ctx);
+    const until = Date.now() + (a.settle ?? 20) * 1000;
+    let nodes = dump().nodes, ok = attachmentShown(nodes, a.pick);
+    while (!ok && Date.now() < until) { await sleep(2000); nodes = dump().nodes; ok = attachmentShown(nodes, a.pick); }
+    log(`after pick ${i + 1}`, `${ok ? 'attachment shown' : 'no attachment'}: ${bottomNodes(nodes).join(' ; ')}`);
+    // HARNESS (recorder): back from the picker, the dev build's Fast Refresh banner may sit over the chat; tap its own Dismiss.
+    if (ok) { await dismissFastRefreshBanner(page, 'after the pick'); return; }
+  }
+  ctx.warn(`No attachment chip after ${tries} pick(s) (harness trouble, see the "after pick" log lines)`);
+}
+
 /** tools/probe-prompts.json, read per take so edits apply without a restart. */
 export function promptFor(root: string, config: Pick<PageRecordConfig, 'id' | 'prompt'>): PromptCfg {
   const file = join(root, 'tools', 'probe-prompts.json');
@@ -339,7 +402,7 @@ export type AndroidOutcome = { texts: string[]; fresh: string[]; redbox: string[
 async function reopen(page: Page | null, id: string, cfg: PromptCfg, ctx: ActionContext): Promise<void> {
   openDeepLink(id);
   await sleep(10000);
-  for (const step of cfg.before ?? []) await runStep(page, step, ctx);
+  for (const step of cfg.before ?? []) await runStep(page, step, ctx, id);
 }
 
 let prepared: string | null = null;
@@ -388,7 +451,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
       await sleep(6000);
     }
     prepared = null;
-    for (const step of cfg.before ?? []) await runStep(page, step, ctx);
+    for (const step of cfg.before ?? []) await runStep(page, step, ctx, config.id);
 
     let screen = dump();
     // The dev build can miss Metro on the first load, or get a 500 while Metro indexes new modules: reopen.

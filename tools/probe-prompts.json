@@ -28,17 +28,12 @@
         "wait": 3
       },
       {
-        "tap": "Attach"
-      },
-      {
-        "waitfor": "attach-sample.png",
-        "timeout": 20
-      },
-      {
-        "tap": "attach-sample.png"
-      },
-      {
-        "wait": 20
+        "attach": {
+          "open": "Attach",
+          "pick": "attach-sample.png",
+          "retries": 1,
+          "settle": 20
+        }
       },
       {
         "tap": "Dismiss",

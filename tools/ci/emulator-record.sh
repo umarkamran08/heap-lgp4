@@ -16,6 +16,31 @@ adb shell "run-as com.mycopilotapp cat shared_prefs/com.mycopilotapp_preferences
 adb reverse tcp:8310 tcp:8310 || true   # localhost:8310 on the device also reaches Metro
 # A photo on the device for the Multimodal Attachments page's Attach picker (the reader picks their own).
 adb push tools/attach-sample.png /sdcard/Download/attach-sample.png && adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/attach-sample.png >/dev/null || true
+# HARNESS: the picker lists MediaStore rows, not files. Run 49157484586 (2026-12-14, Multimodal) and heap-asp4 run
+# 47338802464: a fresh MediaProvider DB attached external_primary after the push, and the picker showed only ui.xml
+# and warm.xml, never the png. Wait for the external volume, re-push the photo through it, and check the row exists
+# (seed_attach_photo, called once the app has loaded; same as heap-asp4).
+seed_attach_photo() {
+  local dst=/sdcard/Download/attach-sample.png q i
+  for i in $(seq 1 60); do
+    timeout 30 adb shell content query --uri content://media/external/file --projection _id 2>&1 | grep -q '^Row:' && break
+    sleep 3
+  done
+  echo "attach photo: external volume ready after ~$((i * 3))s"
+  for i in 1 2 3 4 5; do
+    q=$(timeout 30 adb shell content query --uri content://media/external/images/media --projection _display_name 2>&1)
+    if echo "$q" | grep -q 'attach-sample.png'; then echo "attach photo: attach-sample.png indexed after $((i - 1)) re-push(es)"; return 0; fi
+    echo "attach photo: not in MediaStore yet (attempt $i): $(echo "$q" | head -c 200)"
+    timeout 30 adb shell rm -f "$dst"
+    timeout 30 adb push tools/attach-sample.png "$dst"
+    timeout 30 adb shell touch "$dst"
+    timeout 30 adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$dst" 2>&1 | tail -1
+    timeout 60 adb shell content call --uri content://media --method scan_volume --arg external_primary 2>&1 | tail -1
+    sleep 3
+  done
+  # the file is still on the device after the last re-push; only the check failed
+  echo "::warning::attach-sample.png not found in MediaStore after 5 re-pushes: the Multimodal picker may not list it"
+}
 mkdir -p logs ci-logs
 # Bundle Mode writes .worklets/<id>.js on the fly; Metro can fail the first bundles with "Failed to get the
 # SHA-1" (react-native-streamdown's guide: "reload the app a few times"). Warm the exact bundle the app asks
@@ -48,6 +73,7 @@ for i in $(seq 1 60); do
   echo "$x" | grep -q 'package="com.mycopilotapp"' && { echo "app loaded after $((i * 3))s"; break; }
 done
 sleep 5
+seed_attach_photo
 node autorecorder/scripts/write-versions.mjs 2>/dev/null || echo "::warning::write-versions failed"
 cd autorecorder
 if [ "${MODE:-record}" = "probe" ]; then
