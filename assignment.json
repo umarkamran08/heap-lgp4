@@ -466,21 +466,18 @@
    "child": true,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "⚠️",
+   "status": "✅",
    "findings": [
     21
    ],
-   "notes": [
-    "Issue: state renders, but the agent does not act on the state set in the app."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
      "text": null,
      "clip": "LGP-rn-11-RenderingInApp",
-     "loom": "https://www.loom.com/share/e2021a5d6b9541e09cb6fcc51468f419",
-     "narration": "narration/scripts/LGP-rn-11-RenderingInApp.json",
-     "filmed": "2026-12-09"
+     "loom": "https://www.loom.com/share/a94d349350484fbf9e6de8c1f3b00626",
+     "filmed": "2026-12-14"
     }
    ],
    "review": {
@@ -489,16 +486,7 @@
     "by": null
    },
    "added": "2026-12-01",
-   "probed": false,
-   "finding": {
-    "level": 2,
-    "evidence": [
-     {
-      "text": "and the agent reads it on its next turn",
-      "caption": "Agent should act on the state the screen writes (FINDINGS.md #21)"
-     }
-    ]
-   }
+   "probed": false
   },
   {
    "id": "state-streaming",

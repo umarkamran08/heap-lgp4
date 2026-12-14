@@ -57,11 +57,12 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/rendering-in-app)
 
-**Dev blockers**
+**Now working**
 
-**#21 The agent does not act on the state the screen writes.** Already reported (⚠️); not probed here yet.
+**#21 (team ⚠️) The agent now acts on the state the screen writes.**
+- **Result (CI 2026-12-14, 2 runs):** after tapping "Build a prototype" done, "Is the Build a prototype task done? Answer yes or no" gets "Yes."
 - **Doc:** "`toggleItem` above shows the write path: the screen pushes a new value with `setState`, and the agent reads it on its next turn."
-- **Reported result:** the board renders the agent state, but the agent's replies don't follow the state set from the screen.
+- **Earlier reported result (team doc):** the board renders the agent state, but the agent's replies don't follow the state set from the screen.
 
 ### [Pausing the Agent for Input](https://docs.copilotkit.ai/react-native/langgraph-python/human-in-the-loop/useInterrupt)
 
