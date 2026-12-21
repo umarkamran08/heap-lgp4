@@ -34,7 +34,174 @@
    "LangGraph.python"
   ],
   "resultColumn": 1,
-  "clipsToUpload": true
+  "clipsToUpload": true,
+  "teamRows": [
+   {
+    "label": "Page/Section",
+    "cell": "Results",
+    "bold": true,
+    "center": true
+   },
+   {
+    "label": "Quickstart",
+    "page": "quickstart",
+    "bold": true,
+    "link": false
+   },
+   {
+    "label": "Prebuilt components",
+    "page": "prebuilt-components",
+    "indent": 1
+   },
+   {
+    "label": "Markdown Rendering",
+    "page": "markdown",
+    "indent": 1
+   },
+   {
+    "label": "Headless UI",
+    "page": "headless-ui",
+    "indent": 1
+   },
+   {
+    "label": "Multimodal Attachments",
+    "page": "multimodal",
+    "indent": 1
+   },
+   {
+    "label": "Frontend Tools",
+    "page": "frontend-tools",
+    "bold": true
+   },
+   {
+    "label": "Generative UI",
+    "cell": "Section",
+    "bold": true
+   },
+   {
+    "label": "Controlled",
+    "cell": "Sub section",
+    "indent": 1
+   },
+   {
+    "label": "Tool based",
+    "page": "tool-based",
+    "indent": 1
+   },
+   {
+    "label": "Tool Call Rendering",
+    "page": "tool-rendering",
+    "indent": 1
+   },
+   {
+    "label": "State Rendering",
+    "page": "state-rendering",
+    "indent": 1
+   },
+   {
+    "label": "Shared State",
+    "cell": "sub-Section",
+    "indent": 1
+   },
+   {
+    "label": "Shared State",
+    "page": "shared-state",
+    "indent": 1
+   },
+   {
+    "label": "Reading agent state in your App",
+    "page": "rendering-in-app",
+    "indent": 1
+   },
+   {
+    "label": "State Streaming",
+    "page": "state-streaming",
+    "indent": 1
+   },
+   {
+    "label": "Agent Read-only Context",
+    "page": "agent-readonly",
+    "indent": 1
+   },
+   {
+    "label": "HITL-Overview",
+    "page": "human-in-the-loop",
+    "indent": 1
+   },
+   {
+    "label": "Passing the agent for input",
+    "page": "use-interrupt",
+    "indent": 1
+   },
+   {
+    "label": "Headless Interrupts",
+    "page": "headless-interrupts",
+    "indent": 1
+   },
+   {
+    "label": "Governed Action Approval UI",
+    "page": "governed-actions",
+    "indent": 1
+   },
+   {
+    "label": "Agent Capabilities",
+    "cell": "Section",
+    "bold": true
+   },
+   {
+    "label": "LangGraph ( Python )",
+    "cell": "Sub-Section",
+    "bold": true
+   },
+   {
+    "label": "AG-UI Streams",
+    "cell": "Section",
+    "indent": 1
+   },
+   {
+    "label": "Add to Existing Threads",
+    "page": "threads-import",
+    "indent": 2
+   },
+   {
+    "label": "Agent App Context ( Readables)",
+    "cell": "Section",
+    "indent": 1,
+    "docPath": "agent-app-context"
+   },
+   {
+    "label": "Custom Graph",
+    "page": "readables-graph",
+    "indent": 3,
+    "link": false
+   },
+   {
+    "label": "Prebuilt agent",
+    "page": "readables-prebuilt",
+    "indent": 3,
+    "link": false
+   },
+   {
+    "label": "Configurable",
+    "page": "configurable",
+    "indent": 1
+   },
+   {
+    "label": "SubGraphs",
+    "page": "subgraphs",
+    "indent": 1
+   },
+   {
+    "label": "Guardrails and DLP",
+    "page": "guardrails",
+    "indent": 1
+   },
+   {
+    "label": "Subagents",
+    "page": "subagents",
+    "bold": true
+   }
+  ]
  },
  "sections": [
   {
