@@ -40,6 +40,7 @@ const log = (what: string, detail = '') => console.log(`   📱 ${what}${detail 
 /** Steps before the prompt or after the reply: tap a node by its text, wait N seconds, or wait for a text. */
 type ThenStep = {
   tap?: string; wait?: number; waitfor?: string; timeout?: number;
+  /** with waitfor: the take fails when the text never shows (the page's own result, not a pacing wait) */ required?: boolean;
   /** device px (or fractions <= 1 of the screen): x1,y1,x2,y2 */ swipe?: [number, number, number, number];
   /** press Back only while the soft keyboard is up */ hideKeyboard?: boolean;
   /** swipe a bottom sheet up (up to N times) until a text field shows */ revealInput?: number;
@@ -55,6 +56,7 @@ export type PromptCfg = {
   /** steps right after the Send tap, before the reply wait (e.g. bring a sheet back up) */ afterSend?: ThenStep[];
   /** which text field is the chat composer */ input?: 'first' | 'last';
   /** hide the soft keyboard before tapping Send (a composer under the keyboard) */ hideKeyboardBeforeSend?: boolean;
+  /** the page's result is the screen going back to how it started (no new text): skip the "never replied" check; its `required` steps check the result */ sameScreenAtEnd?: boolean;
   /** a text that must be on screen at the end (the page's visible result) */ expect?: string;
 };
 
@@ -275,7 +277,7 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext, pa
   if (step.waitfor) {
     const n = await waitForText(step.waitfor, step.timeout ?? 60);
     log('waitfor', `${step.waitfor}: ${n ? 'ok' : 'timeout'}`);
-    if (!n) ctx.warn(`"${step.waitfor}" never showed up on screen`);
+    if (!n) (step.required ? ctx.fail : ctx.warn)(`"${step.waitfor}" never showed up on screen`);
   }
   if (step.tap) {
     const n = await waitForText(step.tap, step.timeout ?? 10);
@@ -605,7 +607,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
 
     // HARNESS (recorder): follow-up steps are skipped when nothing new came after the prompt, so a failed take
     // doesn't sit on a still screen for minutes waiting for a card that never comes.
-    const repliedYet = !sent || freshReply(dump().nodes);
+    const repliedYet = !sent || !!cfg.sameScreenAtEnd || freshReply(dump().nodes);
     if (cfg.then?.length && !repliedYet) log('no reply after the prompt', 'skip then-steps');
     else for (const step of cfg.then ?? []) await runStep(page, step, ctx);
 
@@ -642,7 +644,7 @@ ${logcat()}`);
       // HARNESS (recorder): the prompt still in the composer means the Send tap never went through (no request
       // left the app), which is a different verdict from "the agent never replied"; check the take before filing it.
       const stuck = !!cfg.prompt && !cfg.noInput && finalNodes.some((n) => n.cls.endsWith('EditText') && n.text === cfg.prompt);
-      if (!fresh.length && !red.length && !imeDialog) {
+      if (!fresh.length && !red.length && !imeDialog && !cfg.sameScreenAtEnd) {
         ctx.fail(stuck
           ? 'The Send tap never went through (the prompt is still in the composer, no request was sent)'
           : 'The agent never replied (screen unchanged after sending the prompt)');

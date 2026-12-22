@@ -176,13 +176,37 @@
   "headless-interrupts": {
     "noInput": true,
     "tap": "Book call",
-    "settle": 15,
-    "timeout": 150,
-    "expect": "Tue 3 PM"
+    "sameScreenAtEnd": true,
+    "expect": "Book call",
+    "then": [
+      {
+        "waitfor": "Tue 3 PM",
+        "timeout": 90,
+        "required": true
+      },
+      {
+        "wait": 4
+      },
+      {
+        "tap": "Tue 3 PM"
+      },
+      {
+        "wait": 20
+      },
+      {
+        "waitfor": "Book call",
+        "timeout": 60,
+        "required": true
+      },
+      {
+        "wait": 4
+      }
+    ]
   },
   "governed-actions": {
     "prompt": "Send an email to alex at example.com saying the launch is Friday. Ask for my approval first.",
     "tap": "↑",
+    "hideKeyboardBeforeSend": true,
     "then": [
       {
         "waitfor": "User approval required",
