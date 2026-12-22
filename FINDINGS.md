@@ -32,9 +32,9 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 **Dev blockers**
 
-**#20 The chart comes back with its labels but no bars.**
+**#20 The chart comes back with no bars.**
 - **Doc:** "To check it, ask the agent for a bar chart of quarterly sales. The chart renders in the chat with the data from the agent."
-- **Result:** "Show me a bar chart of quarterly sales" draws the chart box with a title and Q1 to Q4, no bars next to them; the agent says it used placeholder values (2 of 2 earlier probe runs, CI run 50748627866 2026-12-21). Cause not proven. The page mentions nothing else to set up.
+- **Result:** "Show me a bar chart of quarterly sales" draws the chart box without bars every time (2 of 2 earlier probe runs, 2 CI runs). CI run 50748627866 (2026-12-21): title and Q1 to Q4, the agent says it used placeholder values. CI run 51050666687 (2026-12-22): only the title, and the agent asks for the sales figures. Cause not proven. The page mentions nothing else to set up.
 
 ### [Tool Call Rendering](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/tool-rendering)
 
