@@ -226,8 +226,7 @@ export const PAGES = definePages([
     prompt: "",
   },
   {
-    id: 'guardrails', look: 'b', findingFlow: 'v2' /* owner run 2 2026-12-08, AUTORECORDER §2c */, name: "Guardrails & DLP", videoName: 'Guardrails',
-    shape: 'doc', // AUTORECORDER §2b shape A: doc + evidence only
+    id: 'guardrails', name: "Guardrails & DLP", videoName: 'Guardrails',
     docPath: 'guardrails', route: '?page=guardrails',
     ideFile: 'backend/guardrails_agent.py', startLine: 1, endLine: 26,
     extraTabs: [

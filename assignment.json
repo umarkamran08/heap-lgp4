@@ -558,7 +558,7 @@
     7
    ],
    "notes": [
-    "Issue: set_notes, PreferencesInjectorMiddleware missing; ResearchState not in the backend."
+    "Issue: the researcher agent is never given; the agent shown also misses set_notes and PreferencesInjectorMiddleware."
    ],
    "block": null,
    "links": [
@@ -600,7 +600,7 @@
     7
    ],
    "notes": [
-    "Issue: set_notes, PreferencesInjectorMiddleware, AgentState and the imports are never shown on the page or any linked page, so the shared-state agent can't be built from the doc."
+    "Issue: set_notes, PreferencesInjectorMiddleware, the AgentState with notes and preferences, and the imports are never shown on the page or any linked page, so the shared-state agent can't be built from the doc."
    ],
    "block": null,
    "links": [
@@ -1109,21 +1109,19 @@
    "child": true,
    "docPath": "guardrails",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     11
    ],
    "notes": [
-    "Issue: screen_input, redact_sensitive and tool_call_allowed are never defined, tools=[...] raises a ValueError, and no way is shown to connect the LangGraph agent to the React Native runtime."
+    "Note: the three check functions are left for the reader to write, and no React Native runtime setup is shown."
    ],
    "block": null,
    "links": [
     {
      "text": null,
      "clip": "LGP-rn-23-Guardrails",
-     "loom": "https://www.loom.com/share/a4df48191e404992bfeee4c9ed6b7d95",
-     "narration": "narration/scripts/LGP-rn-23-Guardrails.json",
-     "filmed": "2026-12-21"
+     "loom": null
     }
    ],
    "review": {
@@ -1132,16 +1130,7 @@
     "by": null
    },
    "added": "2026-12-01",
-   "probed": false,
-   "finding": {
-    "level": 2,
-    "evidence": [
-     {
-      "text": "verdict = screen_input(str(latest.content))",
-      "caption": "screen_input is never defined, no React Native code"
-     }
-    ]
-   }
+   "probed": false
   },
   {
    "id": "subagents",

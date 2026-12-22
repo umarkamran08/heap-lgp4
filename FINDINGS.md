@@ -50,7 +50,7 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 **Dev blockers**
 
-**#7 `set_notes`, `PreferencesInjectorMiddleware` and `AgentState` are never shown, on the page or any linked page.** Already reported (❌).
+**#7 `set_notes`, `PreferencesInjectorMiddleware` and the `AgentState` with notes and preferences are never shown, on the page or any linked page** (the page defines two other `AgentState` classes). Already reported (❌).
 - **Doc:** `shared_state_read_write.py` shows only `create_agent(..., tools=[set_notes], middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()])`; its imports, `AgentState`, `set_notes` and `PreferencesInjectorMiddleware` are left to the reader.
 - **Harness:** the missing pieces are added in `backend/shared_state_read_write.py` (`ADDED:`).
 - **Harness note (not a doc finding):** in CI runs 47693036132 and 47770172347 a red `[CopilotKit] Error (runtime_info_f…)` pill showed on load and the agent never replied. A local check of the harness runtime on CopilotKit 1.91.0 (2026-12-07) answers `GET /shared-state/api/copilotkit/info` with 200, and State Rendering (same backend and provider wiring) replies, so the error is harness/runtime-side, still to be debugged before a retake.
@@ -112,11 +112,10 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 ### [Guardrails & DLP](https://docs.copilotkit.ai/react-native/langgraph-python/guardrails)
 
-**Dev blockers**
-
-**#11 Undefined helpers, and no shown way to connect the agent to the React Native runtime.** Already reported (❌); not probed here yet.
-- **Doc:** `screen_input`, `redact_sensitive` and `tool_call_allowed` are never defined; `tools=[...]` makes `create_agent` raise `ValueError: The first argument must be a string or a callable with a __name__`.
-- The page is Python middleware only, and "Try it" uses the chat, but no reachable page shows how to serve this LangGraph agent to the React Native runtime (the quickstart hosts a `BuiltInAgent`, #13).
+**Minor notes** (owner 2026-12-22: ✅, was ❌)
+- #11 `screen_input`, `redact_sensitive` and `tool_call_allowed` are left for the reader to write (comments say "your classifier or rules", "your DLP pass", "your policy"); "Try it" uses only `PIIMiddleware`. `tools=[...]` is a placeholder: copied as is, `create_agent` raises `ValueError: The first argument must be a string or a callable with a __name__` (harness: `tools=[]`).
+- The page has no framework-specific React Native wiring for its agent (the quickstart hosts a `BuiltInAgent`, #13); the harness serves it like the other guide pages.
+- Checked 2026-12-22 without a model call (harness agent against a stub API, langchain 1.7.1): "My email is jane@example.com" reaches the model as "My email is [REDACTED_EMAIL]", as "Try it" says. Not filmed on the device yet.
 
 ### [Sub-agents](https://docs.copilotkit.ai/react-native/langgraph-python/multi-agent/subagents)
 
