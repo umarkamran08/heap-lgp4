@@ -1,70 +1,24 @@
 {
  "clip": "LGP-rn-11-RenderingInApp",
+ "page": "rendering-in-app",
+ "mix": "b",
+ "speed": 0.9,
  "segments": [
   {
    "at": "doc",
-   "text": "So, this one's the render agent state in your app page, LangGraph Python on React Native. The team flagged it, so let's check it again."
+   "text": "I'm on the Render Agent State in Your App page, LangGraph Python on React Native, and I'm reporting an issue."
   },
   {
-   "at": "ide",
-   "text": "My project, with the doc's snippets as they are, the task board and the agent that should read it."
+   "at": "evidence",
+   "text": "So if you ask the agent to add a task, a new item's supposed to show up on the board."
   },
   {
-   "at": "versions",
-   "text": "And these are the versions I got today."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's open the app on the phone. It takes a few seconds to load the screen, so, umm, bear with me while the emulator catches up."
-  },
-  {
-   "at": "click",
-   "text": "First I'm ticking off the prototype task right on the board, so it shows as done in the app's state."
+   "at": "evidence#2",
+   "text": "It says a tool call changes that state. But, uh, there's no tool here for the LangGraph agent."
   },
   {
    "at": "+",
-   "text": "The board here is plain app state, a list of tasks with a done flag, and the page says the agent reads that state on its next turn."
-  },
-  {
-   "at": "+",
-   "text": "So whatever I change on the board, umm, the agent should know about it without me telling it in the chat."
-  },
-  {
-   "at": "click",
-   "text": "Now I'm opening the assistant. The chat sheet is slow to come up on the emulator, so, umm, give it a few seconds."
-  },
-  {
-   "at": "+",
-   "text": "The board stays the same underneath, with the prototype task crossed out, that's the state the agent should read on its next turn."
-  },
-  {
-   "at": "+",
-   "text": "Still loading the chat, the emulator on the build machine is not the fastest."
-  },
-  {
-   "at": "+",
-   "text": "It's taking its time, the chat panel has to load the whole conversation on this emulator, umm, so this part is always slow."
-  },
-  {
-   "at": "+",
-   "text": "Ok, it should be up any second now, then I'll type my question into the chat box."
-  },
-  {
-   "at": "action#2",
-   "text": "Now I'm tapping the chat box and asking the assistant if that task is done, yes or no, then sending it."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's on it. The agent should read the board's state on this turn, let's give it a moment."
-  },
-  {
-   "at": "result",
-   "text": "Ok, the agent answered. Let's see if its reply matches the board, with the task I just ticked off."
-  },
-  {
-   "at": "+",
-   "text": "So that's how this page behaves today, thanks."
+   "text": "So you don't know what your agent needs. Please add that. Thank you."
   }
- ],
- "page": "rendering-in-app"
+ ]
 }

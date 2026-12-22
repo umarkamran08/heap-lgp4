@@ -492,9 +492,12 @@
    "child": true,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    20
+   ],
    "notes": [
+    "Issue: the chart shows up with its labels but no bars.",
     "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
    ],
    "block": null,
@@ -503,6 +506,7 @@
      "text": null,
      "clip": "LGP-rn-07-ComponentsAsTools",
      "loom": "https://www.loom.com/share/bb5aadfa3cd54c3eba6004617a414479",
+     "narration": "narration/scripts/LGP-rn-07-ComponentsAsTools.json",
      "filmed": "2026-12-21"
     }
    ],
@@ -512,7 +516,23 @@
     "by": null
    },
    "added": "2026-12-01",
-   "probed": false
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "To check it, ask the agent for a bar chart of quarterly sales. The chart renders in the chat with the data from the agent.",
+      "select": "The chart renders in the chat with the data from the agent.",
+      "caption": "The promise; the chart comes back with labels and no bars (FINDINGS.md #20)"
+     }
+    ],
+    "note": [
+     "page says ask for a bar chart of quarterly sales and the chart renders in the chat with the data from the agent",
+     "asked it just like that, the chart box shows up with a title and the quarter labels",
+     "but no bars at all, same on every run",
+     "page doesnt say anything else is needed"
+    ]
+   }
   },
   {
    "id": "tool-rendering",
@@ -643,11 +663,12 @@
    "child": true,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     21
    ],
    "notes": [
+    "Issue: frontend only, nothing on the page for the LangGraph agent to add a task to the board.",
     "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
    ],
    "block": null,
@@ -656,6 +677,7 @@
      "text": null,
      "clip": "LGP-rn-11-RenderingInApp",
      "loom": "https://www.loom.com/share/d2a591e92bf54e00a41398c3e4c3fb94",
+     "narration": "narration/scripts/LGP-rn-11-RenderingInApp.json",
      "filmed": "2026-12-21"
     }
    ],
@@ -665,7 +687,27 @@
     "by": null
    },
    "added": "2026-12-01",
-   "probed": false
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "Ask the agent to add a task called \"Write the launch post\". A new item appears on the board.",
+      "select": "A new item appears on the board."
+     },
+     {
+      "text": "Each time the agent changes its state, whether from a tool call, a step in your agent",
+      "select": "whether from a tool call, a step in your agent",
+      "caption": "No agent tool or LangGraph setup on the page writes the board's items (FINDINGS.md #21)"
+     }
+    ],
+    "note": [
+     "page says ask the agent to add a task and a new item appears on the board",
+     "it says a tool call or a step in ur agent changes the state",
+     "but the page only has the react native side, board and chat",
+     "no tool or setup for the langgraph agent, so u dont know what ur agent needs"
+    ]
+   }
   },
   {
    "id": "state-streaming",

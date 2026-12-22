@@ -30,8 +30,11 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 ### [Components as Tools](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/tool-based)
 
-**Minor notes**
-- #20 The agent shown (`frontend_tools.py`, "You are a helpful, concise assistant.") is never told to supply data, so "a bar chart of quarterly sales" can draw the chart with no values (2 of 2 earlier probe runs).
+**Dev blockers**
+
+**#20 The chart comes back with its labels but no bars.**
+- **Doc:** "To check it, ask the agent for a bar chart of quarterly sales. The chart renders in the chat with the data from the agent."
+- **Result:** "Show me a bar chart of quarterly sales" draws the chart box with a title and Q1 to Q4, no bars next to them; the agent says it used placeholder values (2 of 2 earlier probe runs, CI run 50748627866 2026-12-21). Cause not proven. The page mentions nothing else to set up.
 
 ### [Tool Call Rendering](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/tool-rendering)
 
@@ -57,12 +60,11 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/rendering-in-app)
 
-**Now working**
+**Dev blockers**
 
-**#21 (team ⚠️) The agent now acts on the state the screen writes.**
-- **Result (CI 2026-12-14, 2 runs):** after tapping "Build a prototype" done, "Is the Build a prototype task done? Answer yes or no" gets "Yes."
-- **Doc:** "`toggleItem` above shows the write path: the screen pushes a new value with `setState`, and the agent reads it on its next turn."
-- **Earlier reported result (team doc):** the board renders the agent state, but the agent's replies don't follow the state set from the screen.
+**#21 The page is frontend only: nothing tells the LangGraph agent how to add a task to the board.**
+- **Doc:** "Ask the agent to add a task called "Write the launch post". A new item appears on the board." / "Each time the agent changes its state, whether from a tool call, a step in your agent, ..."
+- **Result:** the page shows only `TaskBoard.tsx` and `App.tsx`. No agent tool, state setup or LangGraph code that writes `items`, here or on the linked Shared State page, so the reader has to guess the whole agent side.
 
 ### [Pausing the Agent for Input](https://docs.copilotkit.ai/react-native/langgraph-python/human-in-the-loop/useInterrupt)
 

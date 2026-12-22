@@ -1,0 +1,48 @@
+{
+ "clip": "LGP-rn-07-ComponentsAsTools",
+ "page": "tool-based",
+ "mix": "b",
+ "speed": 0.9,
+ "segments": [
+  {
+   "at": "doc",
+   "text": "I'm on the Components as Tools page, LangGraph Python on React Native, and I'm reporting an issue."
+  },
+  {
+   "at": "evidence",
+   "text": "So the page says to ask the agent for a bar chart of quarterly sales, and the chart should show up in the chat with the agent's data."
+  },
+  {
+   "at": "+",
+   "text": "I followed the page as it is, and that's not what I get."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, so this is the bar chart from the page, this is the chat screen that registers it, and this is the agent, also from the page,"
+  },
+  {
+   "at": "versions",
+   "text": "and these are the CopilotKit versions I'm on."
+  },
+  {
+   "at": "demo",
+   "text": "So moving to the demo,"
+  },
+  {
+   "at": "action",
+   "text": "this is the app, with the chat where the chart should show up."
+  },
+  {
+   "at": "action#2",
+   "text": "I'm asking for a bar chart of quarterly sales, same as the page says, so I should get a chart with bars,"
+  },
+  {
+   "at": "result",
+   "text": "but, uh, there are no bars. The chart only shows its labels."
+  },
+  {
+   "at": "+",
+   "text": "So please take a look at this page. Thank you."
+  }
+ ]
+}

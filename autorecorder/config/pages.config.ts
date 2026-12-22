@@ -72,9 +72,9 @@ export const PAGES = definePages([
     prompt: "Show only open tasks.",
   },
   {
-    id: 'tool-based', name: "Components as Tools", videoName: 'ComponentsAsTools',
+    id: 'tool-based', look: 'b', findingFlow: 'v2' /* 2026-12-22, AUTORECORDER §2c */, name: "Components as Tools", videoName: 'ComponentsAsTools',
     docPath: 'generative-ui/tool-based', route: '?page=tool-based',
-    ideFile: 'MyCopilotApp/pages/tool-based/src/BarChart.tsx', startLine: 1, endLine: 39,
+    ideFile: 'MyCopilotApp/pages/tool-based/src/BarChart.tsx', startLine: 24, endLine: 36,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/tool-based/src/ChatScreen.tsx', startLine: 1, endLine: 14 },
       { filePath: 'backend/frontend_tools.py', startLine: 1, endLine: 12 },
@@ -111,7 +111,7 @@ export const PAGES = definePages([
     prompt: "Remember that I like hiking.",
   },
   {
-    id: 'rendering-in-app', name: "Render agent state in your app", videoName: 'RenderingInApp',
+    id: 'rendering-in-app', look: 'b', shape: 'doc', findingFlow: 'v2' /* 2026-12-22, AUTORECORDER §2c */, name: "Render agent state in your app", videoName: 'RenderingInApp',
     docPath: 'shared-state/rendering-in-app', route: '?page=rendering-in-app',
     ideFile: 'MyCopilotApp/pages/rendering-in-app/src/TaskBoard.tsx', startLine: 1, endLine: 59,
     extraTabs: [

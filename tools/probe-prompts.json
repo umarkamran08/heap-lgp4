@@ -52,6 +52,7 @@
   "tool-based": {
     "prompt": "Show me a bar chart of quarterly sales",
     "tap": "↑",
+    "hideKeyboardBeforeSend": true,
     "expect": "Q1"
   },
   "tool-rendering": {
