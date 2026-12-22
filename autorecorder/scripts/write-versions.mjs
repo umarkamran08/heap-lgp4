@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Writes MyCopilotApp/VERSIONS.md (declared vs installed) for the LangGraph Python + React Native harness.
+ * Writes MyCopilotApp/VERSIONS.md and the root VERSIONS.md (declared vs installed) for the LangGraph Python + React Native harness.
+ * Same content in both: the recorder opens the first one above a page's IDE file, so backend/ pages open the root one.
  * The quickstart clip opens it in the IDE so every recording pins the versions it ran on.
  */
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ import { execSync } from 'node:child_process';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
-const OUT = path.join(ROOT, 'MyCopilotApp', 'VERSIONS.md');
+const OUTS = [path.join(ROOT, 'MyCopilotApp', 'VERSIONS.md'), path.join(ROOT, 'VERSIONS.md')];
 
 const ROWS = [
   ['MyCopilotApp', '@copilotkit/react-native'], ['MyCopilotApp', '@copilotkit/react-core'], ['MyCopilotApp', '@copilotkit/runtime'],
@@ -34,6 +35,8 @@ try {
   for (const p of list.filter((x) => want.test(x.name))) md += `| backend | ${p.name} | (pyproject) | ${p.version} |\n`;
 } catch { md += '| backend | (uv pip list failed) | | |\n'; }
 // Never fail the job: write what we have.
-fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, md);
-console.log(`wrote ${path.relative(ROOT, OUT)}`);
+for (const out of OUTS) {
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, md);
+  console.log(`wrote ${path.relative(ROOT, out)}`);
+}
