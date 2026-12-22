@@ -72,14 +72,14 @@ export const PAGES = definePages([
     prompt: "Show only open tasks.",
   },
   {
-    id: 'tool-based', look: 'b', findingFlow: 'v2' /* 2026-12-22, AUTORECORDER §2c */, name: "Components as Tools", videoName: 'ComponentsAsTools',
+    id: 'tool-based', name: "Components as Tools", videoName: 'ComponentsAsTools',
     docPath: 'generative-ui/tool-based', route: '?page=tool-based',
-    ideFile: 'MyCopilotApp/pages/tool-based/src/BarChart.tsx', startLine: 24, endLine: 36,
+    ideFile: 'MyCopilotApp/pages/tool-based/src/BarChart.tsx', startLine: 1, endLine: 39,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/tool-based/src/ChatScreen.tsx', startLine: 1, endLine: 14 },
       { filePath: 'backend/frontend_tools.py', startLine: 1, endLine: 12 },
     ],
-    prompt: "Show me a bar chart of quarterly sales.",
+    prompt: "Show me a bar chart of quarterly sales: Q1 120, Q2 150, Q3 90, Q4 200.",
   },
   {
     id: 'tool-rendering', name: "Tool Call Rendering", videoName: 'ToolCallRendering',

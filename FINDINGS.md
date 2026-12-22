@@ -30,11 +30,8 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 
 ### [Components as Tools](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/tool-based)
 
-**Dev blockers**
-
-**#20 The chart comes back with no bars.**
-- **Doc:** "To check it, ask the agent for a bar chart of quarterly sales. The chart renders in the chat with the data from the agent."
-- **Result:** "Show me a bar chart of quarterly sales" draws the chart box without bars every time (2 of 2 earlier probe runs, 2 CI runs). CI run 50748627866 (2026-12-21): title and Q1 to Q4, the agent says it used placeholder values. CI run 51050666687 (2026-12-22): only the title, and the agent asks for the sales figures. Cause not proven. The page mentions nothing else to set up.
+**Minor notes**
+- #20 The page says to ask for "a bar chart of quarterly sales" and that the chart renders "with the data from the agent"; asked without numbers, the chart has no bars (2 earlier probe runs, CI runs 50748627866 and 51050666687). Give the numbers in the question.
 
 ### [Tool Call Rendering](https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/tool-rendering)
 

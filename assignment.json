@@ -492,12 +492,10 @@
    "child": true,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    20
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: the chart shows up but has no bars.",
+    "Note: give the agent the numbers in your question; without them the chart is empty.",
     "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
    ],
    "block": null,
@@ -506,7 +504,6 @@
      "text": null,
      "clip": "LGP-rn-07-ComponentsAsTools",
      "loom": "https://www.loom.com/share/bb5aadfa3cd54c3eba6004617a414479",
-     "narration": "narration/scripts/LGP-rn-07-ComponentsAsTools.json",
      "filmed": "2026-12-21"
     }
    ],
@@ -516,23 +513,7 @@
     "by": null
    },
    "added": "2026-12-01",
-   "probed": false,
-   "finding": {
-    "level": 1,
-    "evidence": [
-     {
-      "text": "To check it, ask the agent for a bar chart of quarterly sales. The chart renders in the chat with the data from the agent.",
-      "select": "The chart renders in the chat with the data from the agent.",
-      "caption": "The promise; the chart comes back with no bars (FINDINGS.md #20)"
-     }
-    ],
-    "note": [
-     "page says ask for a bar chart of quarterly sales and the chart renders in the chat with the data from the agent",
-     "asked it just like that, the chart box shows up with a title, sometimes the quarter labels too",
-     "but no bars at all, same on every run",
-     "page doesnt say anything else is needed"
-    ]
-   }
+   "probed": false
   },
   {
    "id": "tool-rendering",

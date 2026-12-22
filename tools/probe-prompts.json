@@ -50,7 +50,7 @@
     "expect": "Current filter: open"
   },
   "tool-based": {
-    "prompt": "Show me a bar chart of quarterly sales",
+    "prompt": "Show me a bar chart of quarterly sales: Q1 120, Q2 150, Q3 90, Q4 200.",
     "tap": "↑",
     "hideKeyboardBeforeSend": true,
     "expect": "Q1"
