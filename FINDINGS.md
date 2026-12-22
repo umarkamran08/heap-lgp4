@@ -20,7 +20,7 @@ Pages marked "not probed here yet" carry the status already reported for them; t
 ### [Prebuilt Components](https://docs.copilotkit.ai/react-native/langgraph-python/prebuilt-components)
 
 **Minor notes**
-- #14 A fresh install today resolves `@babel/core` / `@babel/traverse` 7.29.16, which makes every reply rendered with `@copilotkit/react-native/components` crash (`[Worklets] Tried to synchronously call a Remote Function`, from `remend`). Pinned in the harness to 7.29.13 / 7.29.14. Same on every page using the prebuilt chat.
+- #14 A fresh install today resolves `@babel/core` 7.29.21 / `@babel/traverse` 7.29.20 (first seen with 7.29.16), which makes every reply rendered with `@copilotkit/react-native/components` crash (`[Worklets] Tried to synchronously call a Remote Function`, from `remend`). Pinned in the harness to 7.29.13 / 7.29.14. Same on every page using the prebuilt chat.
 - #18 `react-native-streamdown` needs `react-native-worklets` Bundle Mode (Babel plugin, Metro config, a Metro patch), only described in that library's own guide. Same on Markdown Rendering.
 
 ### [Markdown Rendering](https://docs.copilotkit.ai/react-native/langgraph-python/custom-look-and-feel/markdown)
