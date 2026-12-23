@@ -385,7 +385,9 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [],
+   "notes": [
+    "Note: The page gives no tool or card to try; you add your own to see a tool card in the chat."
+   ],
    "block": null,
    "links": [
     {
@@ -731,7 +733,8 @@
    "status": "✅",
    "findings": [],
    "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
+    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13.",
+    "Note: The page says to change the name in your app but shows no field for it; you add one yourself."
    ],
    "block": null,
    "links": [
