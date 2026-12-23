@@ -40,8 +40,10 @@ const log = (what: string, detail = '') => console.log(`   📱 ${what}${detail 
 /** Steps before the prompt or after the reply: tap a node by its text, wait N seconds, or wait for a text. */
 type ThenStep = {
   tap?: string; wait?: number; waitfor?: string; timeout?: number;
-  /** with waitfor: the take fails when the text never shows (the page's own result, not a pacing wait) */ required?: boolean;
-  /** wait (up to `timeout` s) for an agent text matching this regex, e.g. the answer after a tap; a warning when it never shows */ waitMatch?: string;
+  /** with waitfor/waitMatch: the take fails when the text never shows (the page's own result, not a pacing wait) */ required?: boolean;
+  /** wait (up to `timeout` s) for a screen text matching this regex; a warning when it never shows, a failure with `required` */ waitMatch?: string;
+  /** replace the text of the app field that holds `from` with `to`, then wait until the app shows `shows` */ setText?: { from: string; to: string; shows: string };
+  /** a second chat message, sent once: type it, tap Send, wait up to `timeout` s for a new text holding `expect` */ ask?: { prompt: string; expect: string; timeout?: number };
   /** device px (or fractions <= 1 of the screen): x1,y1,x2,y2 */ swipe?: [number, number, number, number];
   /** press Back only while the soft keyboard is up */ hideKeyboard?: boolean;
   /** swipe a bottom sheet up (up to N times) until a text field shows */ revealInput?: number;
@@ -186,7 +188,7 @@ async function revealReply(baseline: string[], prompt: string | undefined): Prom
   for (let k = 0; k < 2; k++) {
     const nodes = dump().nodes;
     const { w, h } = deviceSize(nodes);
-    const input = nodes.find((n) => n.cls.endsWith('EditText'));
+    const input = nodes.filter((n) => n.cls.endsWith('EditText')).pop(); // the composer is the last field (agent-readonly has a name field on top)
     const bottom = input ? input.bounds[1] : h;
     const fresh = nodes.filter((n) => !n.cls.endsWith('EditText') && n.bounds[2] > n.bounds[0]
       && !!n.text && !DEV_OVERLAY.test(n.text.trim()) && !baseline.includes(n.text) && n.text !== prompt
@@ -351,12 +353,78 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext, pa
   if (step.waitMatch) {
     const re = new RegExp(step.waitMatch, 'i'), end = Date.now() + (step.timeout ?? 60) * 1000;
     let hit: string | undefined;
-    while (!(hit = replyTexts(dump().nodes).find((t) => re.test(t))) && Date.now() < end) await sleep(1500);
+    while (!(hit = replyTexts(dump().nodes).find((t) => re.test(t.trim()))) && Date.now() < end) await sleep(1500);
     log('waitMatch', hit ? hit.slice(0, 200) : `timeout: ${step.waitMatch}`);
-    void checkpoint('answer-after-tap', `an agent text matching /${step.waitMatch}/`, () => hit ?? null);
-    if (!hit) ctx.warn(`No agent text matching /${step.waitMatch}/ showed up on screen`);
+    void checkpoint('screen-text', `a screen text matching /${step.waitMatch}/`, () => hit ?? null);
+    if (!hit) (step.required ? ctx.fail : ctx.warn)(`No text matching /${step.waitMatch}/ showed up on screen`);
   }
+  if (step.setText) await setFieldText(page, step.setText, ctx);
+  if (step.ask) await askAgain(page, step.ask, ctx);
   if (step.wait) await sleep(step.wait * 1000);
+}
+
+/** A person editing a field of the app (e.g. the name on Agent Read-Only Context): tap it, clear it, type the new text. */
+async function setFieldText(page: Page | null, s: NonNullable<ThenStep['setText']>, ctx: ActionContext): Promise<void> {
+  const nodes = dump().nodes, { w, h } = deviceSize(nodes);
+  const field = nodes.find((n) => n.cls.endsWith('EditText') && n.text === s.from);
+  if (!field) { ctx.fail(`Harness: no text field holding "${s.from}" on screen`); return; }
+  await tapNode(page, field, `field "${s.from}"`, w, h);
+  await sleep(800);
+  sh('input keyevent 123'); // cursor to the end
+  sh(`input keyevent ${Array(s.from.length + 2).fill('67').join(' ')}`); // backspace over the old text
+  await sleep(800);
+  if (page) mark('action', `type: ${s.to}`);
+  inputText(s.to);
+  const shown = await waitForText(s.shows, 15);
+  log(`app shows "${s.shows}"`, shown ? 'ok' : 'timeout');
+  if (!shown) ctx.fail(`Harness: the app never showed "${s.shows}" after the edit`);
+}
+
+/** The second message of a page whose promise needs one. Sent once: Send is tapped again only while the text is still in the composer. */
+async function askAgain(page: Page | null, a: NonNullable<ThenStep['ask']>, ctx: ActionContext): Promise<void> {
+  const prompt = typedPrompt(a.prompt);
+  const composer = (nodes: UiNode[]): UiNode | undefined => nodes.filter((n) => n.cls.endsWith('EditText')).pop();
+  const hideKeyboard = async (): Promise<void> => {
+    if (/mInputShown=true/.test(sh('dumpsys input_method'))) { sh('input keyevent 4'); log('key', 'back (hide keyboard)'); await sleep(1200); }
+  };
+  await hideKeyboard();
+  await dismissWarningToast(); // only with the keyboard down: its x sits over the keyboard's backspace
+  let nodes = dump().nodes;
+  const { w, h } = deviceSize(nodes), input = composer(nodes);
+  if (!input) { ctx.fail('Harness: no composer for the second message'); return; }
+  await tapNode(page, input, 'composer', w, h, tapPointClearOfLogBox(nodes, input)?.at);
+  await sleep(1000);
+  if (page) mark('action', `type: ${prompt}`);
+  await pastePrompt(prompt);
+  await sleep(700);
+  await hideKeyboard();
+  await dismissWarningToast();
+  nodes = dump().nodes;
+  const typed = (n: UiNode | undefined): boolean => n?.text.trim().toLowerCase() === prompt.toLowerCase();
+  if (!typed(composer(nodes))) { ctx.fail(`Harness: the second message was not typed into the composer (it holds "${composer(nodes)?.text ?? ''}")`); return; }
+  const before = replyTexts(nodes);
+  for (let k = 0; k < 2; k++) {
+    const btn = byLabel(nodes, 'Send') ?? byLabel(nodes, '↑');
+    if (!btn) { ctx.fail('Harness: no Send button for the second message'); return; }
+    await tapNode(page, btn, 'send (second message)', w, h, tapPointClearOfLogBox(nodes, btn)?.at);
+    await sleep(2000);
+    nodes = dump().nodes;
+    if (!typed(composer(nodes))) break;
+    if (k) { ctx.fail('Harness: the Send tap for the second message never went through'); return; }
+  }
+  // The answer streams in: poll until a new text holds the expected word, or the timeout.
+  const until = Date.now() + (a.timeout ?? 60) * 1000;
+  let fresh: string[] = [], hit: string | undefined;
+  for (;;) {
+    fresh = replyTexts(dump().nodes).filter((t) => !before.includes(t) && t.trim().toLowerCase() !== prompt.toLowerCase());
+    hit = fresh.find((t) => t.toLowerCase().includes(a.expect.toLowerCase()));
+    if (hit || Date.now() > until) break;
+    await sleep(1500);
+  }
+  void checkpoint('second-reply', `a new answer with "${a.expect}"`, () => hit ?? null);
+  if (hit) { if (page) mark('result', 'second answer'); return; }
+  if (fresh.length) ctx.warn(`The second answer never showed "${a.expect}" (new on screen: ${fresh.join(' | ').slice(0, 200)})`);
+  else ctx.fail('The agent never answered the second message');
 }
 
 /**

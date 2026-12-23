@@ -48,7 +48,8 @@ export const PAGES = definePages([
     ideFile: 'MyCopilotApp/pages/headless-ui/src/ChatScreen.tsx', startLine: 1, endLine: 130,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/headless-ui/src/Suggestions.tsx', startLine: 1, endLine: 13 },
-      { filePath: 'MyCopilotApp/pages/headless-ui/App.tsx', startLine: 1, endLine: 19 },
+      { filePath: 'MyCopilotApp/pages/headless-ui/src/WeatherTool.tsx', startLine: 1, endLine: 37, addedText: ['// Weather tool and card added for this demo, not in the doc (HARNESS).', '// The doc says to register a renderer for one of your tools, but gives no tool to do it with.'] },
+      { filePath: 'MyCopilotApp/pages/headless-ui/App.tsx', startLine: 1, endLine: 21, addedText: ['<WeatherTool />'] },
     ],
     prompt: "Say hello in one short sentence.",
   },
@@ -133,6 +134,7 @@ export const PAGES = definePages([
     docPath: 'shared-state/agent-readonly', route: '?page=agent-readonly',
     ideFile: 'MyCopilotApp/pages/agent-readonly/src/ProfileScreen.tsx', startLine: 1, endLine: 28,
     extraTabs: [
+      { filePath: 'MyCopilotApp/pages/agent-readonly/App.tsx', startLine: 1, endLine: 27, addedText: ['useState("', '{/* HARNESS: name field'] },
       { filePath: 'backend/readonly_state_agent_context.py', startLine: 1, endLine: 20 },
     ],
     prompt: "What is my name?",

@@ -12,9 +12,22 @@
     "tap": "Send"
   },
   "headless-ui": {
-    "prompt": "What can you help me with? Answer in two sentences.",
+    "prompt": "What is the weather in San Francisco?",
     "tap": "Send",
-    "hideKeyboardBeforeSend": true
+    "hideKeyboardBeforeSend": true,
+    "then": [
+      {
+        "hideKeyboard": true
+      },
+      {
+        "waitMatch": "^68°$",
+        "timeout": 45,
+        "required": true
+      },
+      {
+        "wait": 5
+      }
+    ]
   },
   "multimodal": {
     "prompt": "What is in this image?",
@@ -126,8 +139,37 @@
   "agent-readonly": {
     "prompt": "What is my name?",
     "tap": "↑",
-    "expect": "Alex",
-    "hideKeyboardBeforeSend": true
+    "hideKeyboardBeforeSend": true,
+    "input": "last",
+    "then": [
+      {
+        "waitMatch": "^(?!Signed in as).*Alex",
+        "timeout": 30
+      },
+      {
+        "wait": 2
+      },
+      {
+        "setText": {
+          "from": "Alex",
+          "to": "Grace Hopper",
+          "shows": "Signed in as Grace Hopper"
+        }
+      },
+      {
+        "wait": 2
+      },
+      {
+        "ask": {
+          "prompt": "What is my name?",
+          "expect": "Grace",
+          "timeout": 60
+        }
+      },
+      {
+        "wait": 5
+      }
+    ]
   },
   "human-in-the-loop": {
     "prompt": "Book a meeting with Alex about the launch.",
