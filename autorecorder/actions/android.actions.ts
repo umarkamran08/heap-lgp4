@@ -41,6 +41,7 @@ const log = (what: string, detail = '') => console.log(`   📱 ${what}${detail 
 type ThenStep = {
   tap?: string; wait?: number; waitfor?: string; timeout?: number;
   /** with waitfor: the take fails when the text never shows (the page's own result, not a pacing wait) */ required?: boolean;
+  /** wait (up to `timeout` s) for an agent text matching this regex, e.g. the answer after a tap; a warning when it never shows */ waitMatch?: string;
   /** device px (or fractions <= 1 of the screen): x1,y1,x2,y2 */ swipe?: [number, number, number, number];
   /** press Back only while the soft keyboard is up */ hideKeyboard?: boolean;
   /** swipe a bottom sheet up (up to N times) until a text field shows */ revealInput?: number;
@@ -346,6 +347,14 @@ async function runStep(page: Page | null, step: ThenStep, ctx: ActionContext, pa
         await sleep(1500);
       } else log('sheet already up', `"${step.dragUp}" at y ${y}`);
     } else log('no sheet header to drag', step.dragUp);
+  }
+  if (step.waitMatch) {
+    const re = new RegExp(step.waitMatch, 'i'), end = Date.now() + (step.timeout ?? 60) * 1000;
+    let hit: string | undefined;
+    while (!(hit = replyTexts(dump().nodes).find((t) => re.test(t))) && Date.now() < end) await sleep(1500);
+    log('waitMatch', hit ? hit.slice(0, 200) : `timeout: ${step.waitMatch}`);
+    void checkpoint('answer-after-tap', `an agent text matching /${step.waitMatch}/`, () => hit ?? null);
+    if (!hit) ctx.warn(`No agent text matching /${step.waitMatch}/ showed up on screen`);
   }
   if (step.wait) await sleep(step.wait * 1000);
 }

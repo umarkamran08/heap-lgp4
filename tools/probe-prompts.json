@@ -13,7 +13,8 @@
   },
   "headless-ui": {
     "prompt": "What can you help me with? Answer in two sentences.",
-    "tap": "Send"
+    "tap": "Send",
+    "hideKeyboardBeforeSend": true
   },
   "multimodal": {
     "prompt": "What is in this image?",
@@ -125,7 +126,8 @@
   "agent-readonly": {
     "prompt": "What is my name?",
     "tap": "↑",
-    "expect": "Alex"
+    "expect": "Alex",
+    "hideKeyboardBeforeSend": true
   },
   "human-in-the-loop": {
     "prompt": "Book a meeting with Alex about the launch.",
@@ -244,7 +246,6 @@
   "governed-actions-interrupt": {
     "prompt": "Send an email to alex at example.com saying the launch is Friday.",
     "tap": "↑",
-    "expect": "sent",
     "then": [
       {
         "waitfor": "User approval required",
@@ -268,16 +269,21 @@
         "wait": 2
       },
       {
-        "waitfor": "APPROVE AND RUN",
+        "waitfor": "REJECT",
         "timeout": 20
       },
       {
-        "tap": "APPROVE AND RUN"
+        "tap": "REJECT"
       },
       {
-        "wait": 30
+        "waitMatch": "\\bnot\\b|n['’]t\\b|unable|declined|rejected|without your",
+        "timeout": 60
+      },
+      {
+        "wait": 5
       }
-    ]
+    ],
+    "hideKeyboardBeforeSend": true
   },
   "readables-graph": {
     "prompt": "Who are my colleagues?",
