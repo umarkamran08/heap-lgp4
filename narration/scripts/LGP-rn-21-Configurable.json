@@ -10,19 +10,15 @@
   },
   {
    "at": "evidence",
-   "text": "So these are UI preferences you want the model to see, like tone or response length."
+   "text": "So to send UI preferences like tone to the agent, this page points you to the Agent Config guide."
   },
   {
    "at": "evidence#2",
-   "text": "And to publish those to the agent, it points you to this Agent Config guide."
+   "text": "And in that guide, the code for the settings card is, uh, web React. It's built with HTML selects, and React Native doesn't have those."
   },
   {
    "at": "+",
-   "text": "But the frontend code in that guide is, uh, all web React, so it won't run in React Native."
-  },
-  {
-   "at": "+",
-   "text": "So please add the React Native code. Thank you."
+   "text": "So you can't use it in a React Native app. Please add a React Native version of that card. Thank you."
   }
  ]
 }

@@ -1074,13 +1074,19 @@
     "level": 2,
     "evidence": [
      {
-      "text": "UI preferences the model should see",
-      "select": "UI preferences the model should see"
+      "text": "Publish them with your frontend's agent-context API; see Agent Config",
+      "select": "Publish them with your frontend's agent-context API; see Agent Config",
+      "caption": "Frontend sent to Agent Config"
      },
      {
-      "text": "Publish them with your frontend's agent-context API; see Agent Config",
-      "caption": "Frontend sent to Agent Config, web code only",
-      "select": "Publish them with your frontend's agent-context API; see Agent Config"
+      "text": "<select data-testid=\"agent-config-tone-select\"",
+      "select": "<select data-testid=\"agent-config-tone-select\"",
+      "page": "agent-config",
+      "clickTab": "Code > config-card.tsx",
+      "caption": "Agent Config has web code only",
+      "endAt": {
+       "text": "config-card.tsx"
+      }
      }
     ]
    }

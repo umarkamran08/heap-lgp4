@@ -31,7 +31,7 @@ const SELECTED_MIN_MS = 1200; // the highlight stays at least this long
 const LEAVE_MIN_MS = 400; // look B: before the hand sets off (the highlight stays up until the next page opens)
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
-const pathOf = (url: string): string => new URL(url).pathname.replace(/\/+$/, '');
+export const pathOf = (url: string): string => new URL(url).pathname.replace(/\/+$/, '');
 
 /** Never throws. `docNavMs`: the goto timeout of the fallback. */
 export async function showAlsoPages(
@@ -68,7 +68,7 @@ export async function showAlsoPages(
       if (first) await approach?.();
       if (first && isLookB() && !approach) await driftToPages(page, covered, Date.now() + voiceHoldMs('evidence') - DOC_PACE.firstClickMs);
       if (!c.url) throw new Error('no doc URL');
-      const item = c.evidence[0];
+      const item = c.evidence.find((e) => !e.page); // its own page's text, not one on a further page
       let how = 'same page';
       if (pathOf(page.url()) === pathOf(c.url)) {
         if (!item?.clickTab) warn(`also: ${c.id} is on the same doc URL but its evidence has no clickTab, nothing clicked`);
@@ -101,7 +101,7 @@ export async function showAlsoPages(
         if (title) await dragSelect(page, h1, title).catch(() => false);
       }
       const ok = selected;
-      void checkpoint(ALSO_MARK, `${c.id}: doc shows "${item?.text ?? ''}" (selected)`, () => (ok ? item.text : null));
+      void checkpoint(ALSO_MARK, `${c.id}: doc shows "${item?.text ?? ''}" (selected)`, () => (ok ? item!.text : null));
       console.log(`   ⏱️ also ${c.id}: selected ${((Date.now() - t0) / 1000).toFixed(1)}s after its mark, ${((Date.now() - tOpen) / 1000).toFixed(1)}s after the page opened`);
     } catch (e) {
       warn(`also: ${c.id} (${c.url}): ${diagnoseError(e, 'doc-page')}`);
@@ -129,7 +129,7 @@ export async function showAlsoPages(
  * every click waits for a page the docs server renders on request (~0.4 s, now and then over 3 s: a click that
  * seemed to do nothing). No-op on a site without that router. Never throws.
  */
-async function preloadDocs(page: Page, covered: CoveredPage[]): Promise<void> {
+export async function preloadDocs(page: Page, covered: { url: string | null }[]): Promise<void> {
   if (!isLookB()) return;
   const paths = covered.filter((c) => c.url).map((c) => pathOf(c.url!));
   await page
@@ -295,7 +295,7 @@ async function linkUnderHand(page: Page): Promise<string | null> {
  * link was clicked but its page did not open in time (the docs' own client navigation hung: heap-asp1
  * from-a2ui, 2026-12-11, two clicks on the right link and 24 s of nothing); the caller loads it by URL.
  */
-async function clickSidebarLink(page: Page, url: string, search = true): Promise<'opened' | 'stuck' | 'none'> {
+export async function clickSidebarLink(page: Page, url: string, search = true): Promise<'opened' | 'stuck' | 'none'> {
   const href = pathOf(url);
   if (!(await sideRow(page, href))) {
     // Behind closed folders: open them by name, then the nearest link-folder above the page.
