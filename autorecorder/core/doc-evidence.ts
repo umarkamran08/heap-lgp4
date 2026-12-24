@@ -1,6 +1,6 @@
 import { type Locator, type Page } from 'playwright';
 import { isFast } from './fast';
-import { getGlobalCursorPos, humanGlide, idleNudge, sleep, smoothWheelBurst } from './overlays/cursor';
+import { getGlobalCursorPos, humanGlide, idleNudge, setLinkPointer, sleep, smoothWheelBurst } from './overlays/cursor';
 import { rand } from './overlays/human';
 import { checkpoint, keyframe, keyframeNow, mark, probeText } from './timeline';
 import { voiceGate, voiceHoldMs, voiceLastPlusMs, voiceLeftMs } from './voice';
@@ -154,7 +154,7 @@ export async function highlightDocEvidenceV2(
           if (approach) await preloadEvidencePages(page, items);
         }
         home ??= page.url();
-        await openEvidencePage(page, item.page ?? home, !item.page);
+        await openEvidencePage(page, item.page ?? home);
         // A person going to a page for one sentence knows where to look: the brisk pace, so the highlight lands inside its line.
         setBrisk(true);
         try {
@@ -240,6 +240,7 @@ export async function highlightDocEvidenceV2(
       console.warn(`   ⚠️ Doc evidence step failed for "${item.text}": ${String(e).slice(0, 120)}`);
     }
   }
+  setLinkPointer(false);
 }
 
 /** v2, `select` / `pointBelow` items: travel first, then the mark, then the exact drag (or the rest below). */

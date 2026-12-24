@@ -1,18 +1,19 @@
 import { type Page } from 'playwright';
-import { clickSidebarLink, pathOf, preloadDocs } from './also-pages';
+import { clickSidebarLink, pathOf, preloadDocs, sidebarLinkInView } from './also-pages';
 import { articleLinkInView, type DocEvidenceItem } from './doc-evidence';
-import { DOC_PACE, lookGlide, pace, pick } from './doc-pace';
-import { isLookB } from './look';
-import { getGlobalCursorPos, humanClick, humanGlide } from './overlays/cursor';
+import { DOC_PACE, linkGlide, pick } from './doc-pace';
+import { getGlobalCursorPos, humanClick, setLinkPointer } from './overlays/cursor';
 import { rand } from './overlays/human';
 import { carryCursorToNextPage, ensureOverlays } from './overlays/taskbar';
 import { checkpoint } from './timeline';
 
 /**
  * Evidence on another docs page (`page` on an evidence item, AUTORECORDER §2c): the hand clicks the link to that
- * page in the article (the nearest one), else in the docs sidebar; for a later item without `page` it goes back
- * by the sidebar, else by a link in the article. (Not the browser's back arrow: after an "On this page" jump the
- * docs site changes the URL on back and keeps showing the other page.) Opened by URL only when no click works (failed `evidence-nav` checkpoint).
+ * page in the docs sidebar; when that link is out of view (scrolling, a closed folder), the nearest link in the
+ * article, and the sidebar with its scrolling only when the article has none. A later item without `page` goes
+ * back the same way. (Not the browser's back arrow: after an "On this page" jump the docs site changes the URL on
+ * back and keeps showing the other page.) One slow move, a rest on the link with the hand pointer, then the click.
+ * Opened by URL only when no click works (failed `evidence-nav` checkpoint).
  */
 const DOC_NAV_MS = 20000;
 
@@ -22,17 +23,19 @@ export const changesPage = (a: DocEvidenceItem, b?: DocEvidenceItem): boolean =>
 /** The site's own router loads the pages of `items` ahead, so a click opens at once. Never throws. */
 export async function preloadEvidencePages(page: Page, items: DocEvidenceItem[]): Promise<void> {
   const urls = items.filter((i) => i.page).map((i) => ({ url: i.page! }));
-  if (urls.length) await preloadDocs(page, urls);
+  if (!urls.length) return;
+  setLinkPointer(true); // until the doc evidence ends (highlightDocEvidenceV2)
+  await preloadDocs(page, urls);
 }
 
-/** Opens `url` with a visible click. `back`: the page under test again. Never throws. */
-export async function openEvidencePage(page: Page, url: string, back: boolean): Promise<void> {
+/** Opens `url` with a visible click. Never throws. */
+export async function openEvidencePage(page: Page, url: string): Promise<void> {
   const href = pathOf(url);
   const t0 = Date.now();
   let how = '';
   try {
-    for (const way of back ? ['sidebar click', 'link on the page'] : ['link on the page', 'sidebar click']) {
-      if (way === 'sidebar click' ? (await clickSidebarLink(page, url, !back)) === 'opened' : await clickArticleLink(page, href)) {
+    for (const way of (await sidebarLinkInView(page, url)) ? ['sidebar click', 'link on the page'] : ['link on the page', 'sidebar click']) {
+      if (way === 'sidebar click' ? (await clickSidebarLink(page, url, false, true)) === 'opened' : await clickArticleLink(page, href)) {
         how = way;
         break;
       }
@@ -69,12 +72,11 @@ async function clickArticleLink(page: Page, href: string): Promise<boolean> {
   const was = await page.locator('h1').first().innerText({ timeout: 1000 }).catch(() => '');
   const x = box.x + box.w * (0.35 + rand() * 0.3);
   const y = box.y + box.h * (0.4 + rand() * 0.2);
-  if (isLookB()) await lookGlide(page, x, y);
-  else await humanGlide(page, x, y);
+  await linkGlide(page, x, y);
   await carryCursorToNextPage(page); // after the glide: the hand stays on the link when the page changes
-  await humanClick(page, { hoverMs: isLookB() ? [...pace().linkHoverMs] : [160, 320] });
+  await humanClick(page, { hoverMs: [...DOC_PACE.pageLinkRestMs] });
   return arrived(page, href, was);
 }
 
 /** How long before a line ends the hand leaves for the next spot's page. */
-export const leaveEarlyMs = (): number => DOC_PACE.sideLeaveMs + pick([0, 200]);
+export const leaveEarlyMs = (): number => DOC_PACE.pageLinkLeaveMs + pick([0, 200]);

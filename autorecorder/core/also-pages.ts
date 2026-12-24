@@ -3,7 +3,7 @@ import path from 'node:path';
 import { type Page } from 'playwright';
 import { diagnoseError } from './diagnostics';
 import { dragSelect, highlightDocEvidenceV2, selectDocEvidence, type DocEvidenceItem } from './doc-evidence';
-import { DOC_PACE, driftSidebar, lookAtTitle, pace, searchSidebar, setBrisk } from './doc-pace';
+import { DOC_PACE, driftSidebar, linkGlide, lookAtTitle, pace, searchSidebar, setBrisk } from './doc-pace';
 import { isFast } from './fast';
 import type { CoveredPage } from './findings';
 import { frameInset, isLookB } from './look';
@@ -233,6 +233,15 @@ async function sideRow(page: Page, href: string, folder?: string): Promise<SideR
     .catch(() => null);
 }
 
+/** Whether the sidebar link to `url` can be clicked as the page stands: no scrolling, no folder to open. */
+export async function sidebarLinkInView(page: Page, url: string): Promise<boolean> {
+  const r = await sideRow(page, pathOf(url));
+  if (!r) return false;
+  const vh = page.viewportSize()?.height ?? 1080;
+  const cy = r.y + r.h / 2;
+  return cy >= Math.max(r.top, frameInset()) + 40 && cy <= Math.min(r.bottom, vh - 48) - 40;
+}
+
 /** Wheels the sidebar until the row is in view and has stopped moving (a folder opening), with the hand over it. */
 async function rowInView(page: Page, href: string, folder?: string): Promise<SideRow | null> {
   const vh = page.viewportSize()?.height ?? 1080;
@@ -261,10 +270,15 @@ async function rowInView(page: Page, href: string, folder?: string): Promise<Sid
 }
 
 /** Glides to a sidebar row and clicks it; `chevron`: on its right-hand arrow (opens a folder without leaving the page). */
-async function clickRow(page: Page, r: SideRow, chevron: boolean): Promise<void> {
+async function clickRow(page: Page, r: SideRow, chevron: boolean, deliberate = false): Promise<void> {
   const x = chevron ? r.x + r.w - 17 : r.x + Math.min(r.w * 0.5, 34 + rand() * 36);
+  const y = r.y + r.h * (0.42 + rand() * 0.16);
+  if (deliberate) {
+    await linkGlide(page, x, y);
+    return humanClick(page, { hoverMs: [...DOC_PACE.pageLinkRestMs] });
+  }
   // `deadline`: the move follows the clock, so a slow-painting CI browser never stretches it.
-  await humanGlide(page, x, r.y + r.h * (0.42 + rand() * 0.16), undefined, { deadline: Date.now() + 4000, slow: 1.3 });
+  await humanGlide(page, x, y, undefined, { deadline: Date.now() + 4000, slow: 1.3 });
   await humanClick(page, { hoverMs: isLookB() ? [...pace().linkHoverMs] : [160, 320] });
 }
 
@@ -294,8 +308,9 @@ async function linkUnderHand(page: Page): Promise<string | null> {
  * Opens `url` by clicking its link in the docs sidebar, as a reader does. 'none': no link found. 'stuck': the
  * link was clicked but its page did not open in time (the docs' own client navigation hung: heap-asp1
  * from-a2ui, 2026-12-11, two clicks on the right link and 24 s of nothing); the caller loads it by URL.
+ * `deliberate`: one slow move to the link and a rest on it (core/evidence-page.ts).
  */
-export async function clickSidebarLink(page: Page, url: string, search = true): Promise<'opened' | 'stuck' | 'none'> {
+export async function clickSidebarLink(page: Page, url: string, search = true, deliberate = false): Promise<'opened' | 'stuck' | 'none'> {
   const href = pathOf(url);
   if (!(await sideRow(page, href))) {
     // Behind closed folders: open them by name, then the nearest link-folder above the page.
@@ -318,7 +333,7 @@ export async function clickSidebarLink(page: Page, url: string, search = true): 
     }
     const h1 = await page.locator('h1').first().innerText({ timeout: 1000 }).catch(() => '');
     await carryCursorToNextPage(page); // client-side navigation; a full load keeps the hand too
-    await clickRow(page, row, false);
+    await clickRow(page, row, false, deliberate);
     const hit = pathOf(page.url()) === href ? href : await linkUnderHand(page);
     const there = await page.waitForURL((u) => pathOf(u.href) === href, { waitUntil: 'commit', timeout: DOC_PACE.linkOpenMs }).then(() => true).catch(() => false);
     if (!there) {
