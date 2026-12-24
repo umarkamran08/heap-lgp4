@@ -584,8 +584,24 @@
     "level": 2,
     "evidence": [
      {
+      "text": "Researching... 2/5 complete",
+      "select": "Researching... 2/5 complete",
+      "caption": "The promise: live progress"
+     },
+     {
+      "text": "tools=[set_notes],",
+      "select": "tools=[set_notes],",
+      "caption": "The agent on the page only saves notes (FINDINGS.md #7)"
+     },
+     {
       "text": "agentId: \"researcher\",",
-      "caption": "The page never gives the researcher agent"
+      "select": "agentId: \"researcher\",",
+      "quickScroll": true,
+      "caption": "The page never gives the researcher agent (FINDINGS.md #1)",
+      "endAt": {
+       "text": "status?: string;",
+       "select": "status?: string;"
+      }
      }
     ]
    }
@@ -676,12 +692,18 @@
     "evidence": [
      {
       "text": "Ask the agent to add a task called \"Write the launch post\". A new item appears on the board.",
-      "select": "A new item appears on the board."
+      "select": "A new item appears on the board.",
+      "caption": "The promise"
      },
      {
       "text": "Each time the agent changes its state, whether from a tool call, a step in your agent",
       "select": "whether from a tool call, a step in your agent",
-      "caption": "No agent tool or LangGraph setup on the page writes the board's items (FINDINGS.md #21)"
+      "quickScroll": true,
+      "caption": "No agent tool or LangGraph setup on the page writes the board's items (FINDINGS.md #21)",
+      "endAt": {
+       "text": "Each time the agent changes its state, whether from a tool call, a step in your agent",
+       "pointBelow": true
+      }
      }
     ],
     "note": [

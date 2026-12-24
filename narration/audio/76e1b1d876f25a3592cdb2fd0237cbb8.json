@@ -1,0 +1,11 @@
+{
+ "text": "For that, your agent needs a tool or a step that changes the board. But, uh, the whole page is React Native code, there's no LangGraph code at all.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.999,
+ "file": "76e1b1d876f25a3592cdb2fd0237cbb8.mp3",
+ "clip": "LGP-rn-11-RenderingInApp",
+ "at": "evidence#2",
+ "speed": 0.9,
+ "speedVia": "fish"
+}

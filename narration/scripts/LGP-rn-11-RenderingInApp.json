@@ -6,19 +6,19 @@
  "segments": [
   {
    "at": "doc",
-   "text": "I'm on the Render Agent State in Your App page, LangGraph Python on React Native, and I'm reporting an issue."
+   "text": "So this is Render Agent State in Your App, LangGraph Python on React Native, and something's missing here."
   },
   {
    "at": "evidence",
-   "text": "So if you ask the agent to add a task, a new item's supposed to show up on the board."
+   "text": "When you ask for a new task, it should show up on the board."
   },
   {
    "at": "evidence#2",
-   "text": "It says a tool call changes that state. But, uh, there's no tool here for the LangGraph agent."
+   "text": "For that, your agent needs a tool or a step that changes the board. But, uh, the whole page is React Native code, there's no LangGraph code at all."
   },
   {
    "at": "+",
-   "text": "So you don't know what your agent needs. Please add that. Thank you."
+   "text": "So you'd have to work that out yourself. Please show the LangGraph tool here that adds an item. Thank you."
   }
  ]
 }

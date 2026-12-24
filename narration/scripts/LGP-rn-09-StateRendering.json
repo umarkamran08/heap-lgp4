@@ -9,11 +9,19 @@
   },
   {
    "at": "evidence",
-   "text": "So this snippet needs a researcher agent, and, uh, the code for it isn't on the page."
+   "text": "This page shows the agent's progress live, like, two of five complete."
+  },
+  {
+   "at": "evidence#2",
+   "text": "But the agent it gives you here, uh, only has a tool for saving notes."
+  },
+  {
+   "at": "evidence#3",
+   "text": "And the panel listens to a different agent, researcher, and that one isn't on this page."
   },
   {
    "at": "+",
-   "text": "Please add that agent. Thank you."
+   "text": "So the panel just stays on idle. Please add a researcher agent that fills in this status. Thank you."
   }
  ],
  "page": "state-rendering"
