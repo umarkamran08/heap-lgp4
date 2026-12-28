@@ -326,7 +326,7 @@
    "status": "✅",
    "findings": [],
    "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
+    "Note: newest Babel (7.29.21) crashes replies; pin 7.29.13."
    ],
    "block": null,
    "links": [
@@ -355,9 +355,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
@@ -443,9 +441,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
@@ -497,8 +493,7 @@
    "status": "✅",
    "findings": [],
    "notes": [
-    "Note: give the agent the numbers in your question; without them the chart is empty.",
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
+    "Note: give the agent the numbers in your question; without them the chart is empty."
    ],
    "block": null,
    "links": [
@@ -527,9 +522,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
@@ -667,8 +660,7 @@
     21
    ],
    "notes": [
-    "Issue: frontend only, nothing on the page for the LangGraph agent to add a task to the board.",
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
+    "Issue: frontend only, nothing on the page for the LangGraph agent to add a task to the board."
    ],
    "block": null,
    "links": [
@@ -724,9 +716,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
@@ -755,7 +745,6 @@
    "status": "✅",
    "findings": [],
    "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13.",
     "Note: The page says to change the name in your app but shows no field for it; you add one yourself."
    ],
    "block": null,
@@ -785,9 +774,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
@@ -815,9 +802,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
@@ -873,9 +858,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
@@ -903,9 +886,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "Note: today's newest Babel (7.29.21) crashes every reply (Worklets); works with Babel pinned to 7.29.13."
-   ],
+   "notes": [],
    "block": null,
    "links": [
     {
